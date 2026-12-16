@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a43"><title>Голос студента</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head>
+<body>
+<header class="topbar"><div class="wrap nav"><div class="brand"><div class="logo">Г</div><span>Голос студента</span></div><a href="#send">Оставить обращение</a></div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">Проект группы 1РУП-7-26</span><h1>Твой голос.<br><span>Твои изменения.</span></h1><p class="lead">Место, где мнение каждого студента имеет значение. Расскажи, что можно улучшить, задай вопрос или поделись благодарностью — команда услышит тебя.</p><a class="btn" href="#send" style="display:inline-block;text-decoration:none;margin-top:14px">Отправить обращение</a></div><div class="hero-card"><div class="hero-mark">✦</div><strong>Тебя услышат</strong><p>Обращения поступают команде проекта. Сохрани уникальный код, чтобы в любой момент проверить статус и ответ.</p></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><h2>О чём хочешь рассказать?</h2><p class="sub">Выбери удобный формат — мы открыты к любому мнению.</p></div><div class="types">
+<div class="type-card"><div class="type-icon">💬</div><h3>Жалоба</h3><p>Расскажи о проблеме, которую важно решить.</p></div><div class="type-card"><div class="type-icon">💡</div><h3>Предложение</h3><p>Поделись идеей, которая сделает жизнь лучше.</p></div><div class="type-card"><div class="type-icon">❔</div><h3>Вопрос</h3><p>Задай вопрос и получи обратную связь.</p></div><div class="type-card"><div class="type-icon">💙</div><h3>Благодарность</h3><p>Скажи спасибо тем, кто этого заслуживает.</p></div>
+</div></div></section>
+<section class="section" id="send" style="padding-top:0"><div class="wrap"><div class="section-head"><h2>Отправить обращение</h2><p class="sub">Заполни форму. Обращение можно отправить анонимно.</p></div><form class="panel" id="ticketForm"><div class="form-grid">
+<div class="field"><label for="kind">Тип обращения *</label><select id="kind" required><option value="">Выбери тип</option><option>Жалоба</option><option>Предложение</option><option>Вопрос</option><option>Благодарность</option></select></div>
+<div class="field"><label for="category">Категория (необязательно)</label><input id="category" maxlength="100" placeholder="Например, расписание, питание"></div>
+<div class="field full"><label for="title">Краткая тема *</label><input id="title" required maxlength="160" placeholder="О чём твоё обращение?"></div>
+<div class="field full"><label for="description">Подробности *</label><textarea id="description" required maxlength="10000" placeholder="Опиши ситуацию или свою идею..."></textarea></div>
+<div class="field full"><label class="checkline"><input type="checkbox" id="anonymous" checked> Отправить анонимно</label><span class="hint">Если не анонимно, укажи способ связи ниже. Не указывай лишние личные данные.</span></div>
+<div class="field full" id="contactField"><label for="contact">Контакт для ответа (необязательно)</label><input id="contact" maxlength="200" placeholder="Почта, Telegram или другой удобный способ"></div>
+<div class="field full"><button class="btn" id="sendBtn" type="submit">Отправить обращение</button><div class="hint">Нажимая «Отправить», ты передаёшь текст команде проекта.</div><div class="notice" id="sendNotice"></div></div>
+</div></form></div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="section-head"><h2>Проверить статус</h2><p class="sub">Введи код, который появился после отправки обращения.</p></div><div class="panel"><div class="lookup"><input id="lookupCode" placeholder="Например, GS-ABC12345" maxlength="30"><button class="btn dark" id="lookupBtn">Проверить</button></div><div class="notice" id="lookupNotice"></div></div></div></section>
+</main><footer class="footer"><div class="wrap">«Голос студента» · Группа 1РУП-7-26</div></footer>
+<script>
+const clientReady = window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY && !window.SUPABASE_ANON_KEY.startsWith("ВСТАВЬТЕ");
+const db = clientReady ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY) : null;
+const $ = id => document.getElementById(id);
+function show(id,msg,error=false){const el=$(id);el.textContent=msg;el.className='notice'+(error?' error':'');el.style.display='block'}
+function makeCode(){const a=new Uint8Array(5);crypto.getRandomValues(a);return 'GS-'+Array.from(a,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
+$('anonymous').addEventListener('change',()=>{$('contactField').classList.toggle('hidden',$('anonymous').checked)});
+$('ticketForm').addEventListener('submit',async e=>{e.preventDefault();if(!db){show('sendNotice','Сначала добавьте публичный ключ Supabase в config.js.',true);return}
+const btn=$('sendBtn');btn.disabled=true;btn.textContent='Отправляем...';
+try{
+ const code=makeCode(), anonymous=$('anonymous').checked;
+ const row={code,kind:$('kind').value,category:$('category').value.trim()||null,title:$('title').value.trim(),description:$('description').value.trim(),is_anonymous:anonymous,contact:anonymous?null:($('contact').value.trim()||null)};
+ const {error}=await db.from('tickets').insert(row);if(error)throw error;
+ show('sendNotice','Обращение отправлено! Твой код: '+code+'. Сохрани его — он понадобится для проверки статуса.');
+ $('ticketForm').reset();$('anonymous').checked=true;$('contactField').classList.add('hidden');
+}catch(err){show('sendNotice','Не удалось отправить обращение. '+(err.message||'Проверьте подключение и политики доступа Supabase.'),true)}
+finally{btn.disabled=false;btn.textContent='Отправить обращение'}
+});
+$('lookupBtn').addEventListener('click',async()=>{if(!db){show('lookupNotice','Сначала добавьте публичный ключ Supabase в config.js.',true);return}
+const code=$('lookupCode').value.trim().toUpperCase();if(!code){show('lookupNotice','Введи код обращения.',true);return}
+const btn=$('lookupBtn');btn.disabled=true;
+try{
+ // Безопасная проверка выполняется только через RPC, которая возвращает ограниченный набор публичных полей.
+ const {data,error}=await db.rpc('get_public_ticket_status',{ticket_code:code});if(error)throw error;
+ const item=Array.isArray(data)?data[0]:data;
+ if(!item){show('lookupNotice','Обращение с таким кодом не найдено. Проверь код и попробуй ещё раз.',true);return}
+ show('lookupNotice','Статус: '+item.status+(item.public_reply?'\nОтвет команды: '+item.public_reply:'\nОтвет команды пока не опубликован.'));
+}catch(err){show('lookupNotice','Проверка пока недоступна. Возможно, ещё не выполнена настройка из schema.sql. '+(err.message||''),true)}
+finally{btn.disabled=false}
+});
+</script></body></html>
