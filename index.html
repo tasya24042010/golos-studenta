@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d10">
-<title>Голос студента</title>
+<meta name="description" content="Голос студента — платформа обратной связи ИТ.Москва.">
+<title>Голос студента — ИТ.Москва</title>
 <link rel="stylesheet" href="styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -13,81 +14,182 @@
 
 <header class="topbar">
   <div class="wrap nav">
-    <div class="brand">
-      <div class="logo logo-word">ИТ.Москва</div>
+    <a class="brand" href="#" aria-label="ИТ.Москва — главная">
+      <span class="logo logo-word">ИТ.Москва</span>
       <span>Голос студента</span>
-    </div>
-    <a href="#send">Оставить обращение</a>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">О сервисе</a>
+      <a href="#send">Обращение</a>
+      <a href="#status">Проверить статус</a>
+    </nav>
+    <a class="nav-cta" href="#send">Написать нам</a>
   </div>
 </header>
 
 <main>
-<section class="hero">
+
+<section class="hero" id="about">
+  <div class="hero-decoration hero-decoration-one"></div>
+  <div class="hero-decoration hero-decoration-two"></div>
+
   <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">ПЛАТФОРМА ОБРАТНОЙ СВЯЗИ</span>
-      <h1>Твой голос.<br><span>Твои изменения.</span></h1>
+    <div class="hero-content">
+      <span class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        ПЛАТФОРМА ОБРАТНОЙ СВЯЗИ
+      </span>
+
+      <h1>
+        Твой голос.<br>
+        <span>Твои изменения.</span>
+      </h1>
+
       <p class="lead">
         Место, где мнение каждого студента имеет значение.
-        Расскажи, что можно улучшить, задай вопрос или поделись
-        благодарностью — тебя услышат.
+        Расскажи о проблеме, предложи идею или задай вопрос.
+        Каждое обращение важно.
       </p>
-      <a class="btn" href="#send" style="display:inline-block;text-decoration:none;margin-top:14px">
-        Отправить обращение
-      </a>
+
+      <div class="hero-actions">
+        <a class="btn" href="#send">Отправить обращение</a>
+        <a class="text-link" href="#how">Как это работает <span>→</span></a>
+      </div>
+
+      <div class="hero-note">
+        <span class="note-line"></span>
+        Твоя обратная связь помогает становиться лучше.
+      </div>
     </div>
 
     <div class="hero-card">
-      <div class="hero-mark">✳</div>
-      <strong>Тебя услышат</strong>
+      <div class="hero-card-top">
+        <span class="hero-card-label">ИТ.Москва</span>
+        <span class="live-indicator">СЕРВИС ОБРАТНОЙ СВЯЗИ</span>
+      </div>
+
+      <div class="hero-symbol">
+        <span class="symbol-horizontal"></span>
+        <span class="symbol-vertical"></span>
+      </div>
+
+      <h2>Тебя услышат</h2>
       <p>
-        Обращения поступают команде. Сохрани уникальный код,
-        чтобы в любой момент проверить статус и ответ.
+        Отправь обращение команде, сохрани уникальный код
+        и следи за статусом рассмотрения.
       </p>
+
+      <div class="hero-card-bottom">
+        <span>ОТКРЫТЫ К ТВОИМ ИДЕЯМ</span>
+        <span class="hero-card-arrow">↗</span>
+      </div>
     </div>
   </div>
+
+  <div class="hero-bottom-line"></div>
 </section>
 
-<section class="section">
+<section class="section types-section">
   <div class="wrap">
     <div class="section-head">
+      <span class="eyebrow">МЫ ГОТОВЫ СЛУШАТЬ</span>
       <h2>О чём хочешь рассказать?</h2>
-      <p class="sub">Выбери удобный формат — мы открыты к любому мнению.</p>
+      <p class="sub">
+        Выбери подходящий формат — мы открыты к любому мнению.
+      </p>
     </div>
 
     <div class="types">
-      <div class="type-card">
-        <div class="type-icon">💬</div>
-        <h3>Жалоба</h3>
-        <p>Расскажи о проблеме, которую важно решить.</p>
-      </div>
-      <div class="type-card">
-        <div class="type-icon">💡</div>
+      <article class="type-card">
+        <div class="type-icon">01</div>
+        <h3>Проблема</h3>
+        <p>Расскажи о том, что мешает и требует внимания.</p>
+        <span class="card-line"></span>
+      </article>
+
+      <article class="type-card">
+        <div class="type-icon">02</div>
         <h3>Предложение</h3>
         <p>Поделись идеей, которая сделает жизнь лучше.</p>
-      </div>
-      <div class="type-card">
-        <div class="type-icon">❔</div>
+        <span class="card-line"></span>
+      </article>
+
+      <article class="type-card">
+        <div class="type-icon">03</div>
         <h3>Вопрос</h3>
         <p>Задай вопрос и получи обратную связь.</p>
-      </div>
-      <div class="type-card">
-        <div class="type-icon">💙</div>
+        <span class="card-line"></span>
+      </article>
+
+      <article class="type-card">
+        <div class="type-icon">04</div>
         <h3>Благодарность</h3>
         <p>Скажи спасибо тем, кто этого заслуживает.</p>
-      </div>
+        <span class="card-line"></span>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section" id="send" style="padding-top:0">
+<section class="section process-section" id="how">
   <div class="wrap">
     <div class="section-head">
+      <span class="eyebrow">ВСЁ ПРОСТО</span>
+      <h2>Как это работает</h2>
+      <p class="sub">Всего три шага, чтобы поделиться своим мнением.
+      </p>
+    </div>
+
+    <div class="process-grid">
+      <article class="process-card">
+        <span class="process-number">01</span>
+        <h3>Создай обращение</h3>
+        <p>
+          Выбери тип обращения и расскажи о своей проблеме,
+          вопросе или идее.
+        </p>
+      </article>
+
+      <article class="process-card">
+        <span class="process-number">02</span>
+        <h3>Сохрани код</h3>
+        <p>
+          После отправки появится уникальный код.
+          Он понадобится для проверки обращения.
+        </p>
+      </article>
+
+      <article class="process-card">
+        <span class="process-number">03</span>
+        <h3>Получи ответ</h3>
+        <p>
+          Проверяй статус обращения и читай опубликованный
+          ответ команды.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section form-section" id="send">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">МЫ НА СВЯЗИ</span>
       <h2>Отправить обращение</h2>
-      <p class="sub">Заполни форму. Обращение можно отправить анонимно.</p>
+      <p class="sub">
+        Заполни форму. Ты можешь отправить обращение анонимно.
+      </p>
     </div>
 
     <form class="panel" id="ticketForm">
+      <div class="form-top">
+        <div>
+          <span class="form-label">НОВОЕ ОБРАЩЕНИЕ</span>
+          <h3>Расскажи, что тебя волнует</h3>
+        </div>
+        <span class="required-note">* Обязательные поля</span>
+      </div>
+
       <div class="form-grid">
 
         <div class="field">
@@ -103,38 +205,62 @@
         </div>
 
         <div class="field">
-          <label for="category">Категория (необязательно)</label>
-          <input id="category" maxlength="100" placeholder="Например, расписание, питание">
+          <label for="category">Категория</label>
+          <input
+            id="category"
+            maxlength="100"
+            placeholder="Например, расписание, питание"
+          >
         </div>
 
         <div class="field full">
           <label for="title">Краткая тема *</label>
-          <input id="title" required maxlength="160" placeholder="О чём твоё обращение?">
+          <input
+            id="title"
+            required
+            maxlength="160"
+            placeholder="О чём твоё обращение?"
+          >
         </div>
 
         <div class="field full">
           <label for="description">Подробности *</label>
-          <textarea id="description" required maxlength="10000" placeholder="Опиши ситуацию или свою идею..."></textarea>
+          <textarea
+            id="description"
+            required
+            maxlength="10000"
+            placeholder="Опиши ситуацию или свою идею..."
+          ></textarea>
+          <span class="hint">Постарайся описать ситуацию подробно и понятно.</span>
         </div>
 
-        <div class="field full">
+        <div class="field full privacy-field">
           <label class="checkline">
             <input type="checkbox" id="anonymous" checked>
-            Отправить анонимно
+            <span>Отправить анонимно</span>
           </label>
-          <span class="hint">Если не анонимно, укажи способ связи ниже.
-            Не указывай лишние личные данные.
+          <span class="hint">
+            При анонимной отправке контактные данные не передаются
+            вместе с обращением.
           </span>
         </div>
 
         <div class="field full" id="contactField">
           <label for="contact">Контакт для ответа (необязательно)</label>
-          <input id="contact" maxlength="200" placeholder="Почта, Telegram или другой удобный способ">
+          <input
+            id="contact"
+            maxlength="200"
+            placeholder="Почта, Telegram или другой способ связи"
+          >
         </div>
 
-        <div class="field full">
-          <button class="btn" id="sendBtn" type="submit">Отправить обращение</button>
-          <div class="hint">Нажимая «Отправить», ты передаёшь текст команде сервиса.</div>
+        <div class="field full submit-field">
+          <button class="btn submit-btn" id="sendBtn" type="submit">
+            Отправить обращение <span>→</span>
+          </button>
+          <div class="hint">
+            Нажимая «Отправить», ты передаёшь текст команде сервиса.
+          </div>
           <div class="notice" id="sendNotice"></div>
         </div>
 
@@ -143,124 +269,249 @@
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Проверить статус</h2>
-      <p class="sub">Введи код, который появился после отправки обращения.</p>
+<section class="section status-section" id="status">
+  <div class="wrap status-wrap"><div class="status-intro">
+      <span class="eyebrow">ОБРАТНАЯ СВЯЗЬ</span>
+      <h2>Проверить статус обращения</h2>
+      <p class="sub">
+        Введи уникальный код, который появился после отправки.
+        Здесь можно узнать статус и прочитать ответ команды.
+      </p>
     </div>
 
-    <div class="panel">
+    <div class="status-panel">
+      <label for="lookupCode">Код обращения</label>
       <div class="lookup">
-        <input id="lookupCode" placeholder="Например, GS-ABC12345" maxlength="30">
-        <button class="btn dark" id="lookupBtn">Проверить</button>
+        <input
+          id="lookupCode"
+          placeholder="Например, GS-ABC12345"
+          maxlength="30"
+        >
+        <button class="btn dark" id="lookupBtn" type="button">
+          Проверить
+        </button>
       </div>
       <div class="notice" id="lookupNotice"></div>
+      <p class="hint">Сохрани код — он понадобится для повторной проверки.</p>
     </div>
   </div>
 </section>
+
+<section class="section faq-section">
+  <div class="wrap faq-layout">
+    <div class="section-head">
+      <span class="eyebrow">ПОЛЕЗНАЯ ИНФОРМАЦИЯ</span>
+      <h2>Частые вопросы</h2>
+      <p class="sub">
+        Ответы на вопросы о работе сервиса.
+      </p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Можно ли отправить обращение анонимно?</summary>
+        <p>
+          Да. Отметь пункт «Отправить анонимно».
+          Контактные данные в таком случае не передаются
+          вместе с обращением.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Зачем нужен код обращения?</summary>
+        <p>
+          Код позволяет найти твоё обращение и проверить его статус.
+          Обязательно сохрани его после отправки.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Где посмотреть ответ команды?</summary>
+        <p>
+          Введи свой код в разделе «Проверить статус».
+          Если команда опубликует ответ, он появится там.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Что написать в обращении?</summary>
+        <p>
+          Опиши ситуацию спокойно и конкретно:
+          что произошло и что, по твоему мнению, можно улучшить.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
-  <div class="wrap">ИТ.Москва <span class="footer-dot">·</span> Голос студента</div>
+  <div class="wrap footer-content">
+    <div class="footer-brand">
+      <span class="logo logo-word">ИТ.Москва</span>
+      <span>Голос студента</span>
+    </div>
+    <p>Твоё мнение имеет значение.</p>
+    <span class="footer-copy">ИТ.Москва · Голос студента</span>
+  </div>
 </footer>
 
 <script>
-const clientReady = window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY && !window.SUPABASE_ANON_KEY.startsWith("ВСТАВЬТЕ");
-const db = clientReady ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY) : null;
+const clientReady =
+  window.supabase &&
+  window.SUPABASE_URL &&
+  window.SUPABASE_ANON_KEY &&
+  !window.SUPABASE_ANON_KEY.startsWith("ВСТАВЬТЕ");
+
+const db = clientReady
+  ? window.supabase.createClient(
+      window.SUPABASE_URL,
+      window.SUPABASE_ANON_KEY
+    )
+  : null;
+
 const $ = id => document.getElementById(id);
 
-function show(id,msg,error=false) {
-  const el=$(id);
-  el.textContent=msg;
-  el.className='notice'+(error?' error':'');
-  el.style.display='block';
+function show(id, msg, error = false) {
+  const el = $(id);
+  el.textContent = msg;
+  el.className = 'notice' + (error ? ' error' : '');
+  el.style.display = 'block';
 }
 
 function makeCode() {
-  const a=new Uint8Array(5);
+  const a = new Uint8Array(5);
   crypto.getRandomValues(a);
-  return 'GS-'+Array.from(a,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+
+  return 'GS-' +
+    Array.from(a, x => x.toString(16).padStart(2, '0'))
+      .join('')
+      .toUpperCase();
 }
 
-$('anonymous').addEventListener('change',()=>{
-  $('contactField').classList.toggle('hidden',$('anonymous').checked);
+$('anonymous').addEventListener('change', () => {
+  $('contactField').classList.toggle(
+    'hidden',
+    $('anonymous').checked
+  );
 });
 
-$('ticketForm').addEventListener('submit',async e=>{
+$('ticketForm').addEventListener('submit', async e => {
   e.preventDefault();
 
-  if(!db) {
-    show('sendNotice','Сначала добавьте публичный ключ Supabase в config.js.',true);
+  if (!db) {
+    show(
+      'sendNotice',
+      'Не удалось подключиться к сервису. Проверь настройки Supabase.',
+      true
+    );
     return;
   }
 
-  const btn=$('sendBtn');
-  btn.disabled=true;
-  btn.textContent='Отправляем...';
+  const btn = $('sendBtn');
+  btn.disabled = true;
+  btn.textContent = 'Отправляем...';
 
   try {
-    const code=makeCode();
-    const anonymous=$('anonymous').checked;
+    const code = makeCode();
+    const anonymous = $('anonymous').checked;
 
-    const row={
+    const row = {
       code,
-      kind:$('kind').value,
-      category:$('category').value.trim()||null,
-      title:$('title').value.trim(),
-      description:$('description').value.trim(),
-      is_anonymous:anonymous,
-      contact:anonymous?null:($('contact').value.trim()||null)
+      kind: $('kind').value,
+      category: $('category').value.trim() || null,
+      title: $('title').value.trim(),
+      description: $('description').value.trim(),
+      is_anonymous: anonymous,
+      contact: anonymous
+        ? null: ($('contact').value.trim() || null)
     };
 
-    const {error}=await db.from('tickets').insert(row);
-    if(error) throw error;
+    const { error } = await db.from('tickets').insert(row);
 
-    show('sendNotice','Обращение отправлено! Твой код: '+code+'. Сохрани его — он понадобится для проверки статуса.');
+    if (error) throw error;
+
+    show(
+      'sendNotice',
+      'Обращение отправлено! Твой код: ' + code +
+      '. Сохрани его — он понадобится для проверки статуса.'
+    );
 
     $('ticketForm').reset();
-    $('anonymous').checked=true;
+    $('anonymous').checked = true;
     $('contactField').classList.add('hidden');
 
-  } catch(err) {
-    show('sendNotice','Не удалось отправить обращение. '+(err.message||'Проверьте подключение и политики доступа Supabase.'),true);
+  } catch (err) {
+    show(
+      'sendNotice',
+      'Не удалось отправить обращение. ' +
+      (err.message || 'Проверь подключение и политики доступа Supabase.'),
+      true
+    );
   } finally {
-    btn.disabled=false;
-    btn.textContent='Отправить обращение';
+    btn.disabled = false;
+    btn.innerHTML = 'Отправить обращение <span>→</span>';
   }
 });
 
-$('lookupBtn').addEventListener('click',async()=>{
-  if(!db) {
-    show('lookupNotice','Сначала добавьте публичный ключ Supabase в config.js.',true);
+$('lookupBtn').addEventListener('click', async () => {
+  if (!db) {
+    show(
+      'lookupNotice',
+      'Не удалось подключиться к сервису. Проверь настройки Supabase.',
+      true
+    );
     return;
   }
 
-  const code=$('lookupCode').value.trim().toUpperCase();
+  const code = $('lookupCode').value.trim().toUpperCase();
 
-  if(!code) {
-    show('lookupNotice','Введи код обращения.',true);
+  if (!code) {
+    show('lookupNotice', 'Введи код обращения.', true);
     return;
   }
 
-  const btn=$('lookupBtn');
-  btn.disabled=true;
+  const btn = $('lookupBtn');
+  btn.disabled = true;
+  btn.textContent = 'Проверяем...';
 
   try {
-    const {data,error}=await db.rpc('get_public_ticket_status',{ticket_code:code});
-    if(error) throw error;
+    const { data, error } = await db.rpc(
+      'get_public_ticket_status',
+      { ticket_code: code }
+    );
 
-    const item=Array.isArray(data)?data[0]:data;
+    if (error) throw error;
 
-    if(!item) {
-      show('lookupNotice','Обращение с таким кодом не найдено. Проверь код и попробуй ещё раз.',true);
+    const item = Array.isArray(data) ? data[0] : data;
+
+    if (!item) {
+      show(
+        'lookupNotice',
+        'Обращение с таким кодом не найдено. Проверь код и попробуй ещё раз.',
+        true
+      );
       return;
-    }show('lookupNotice','Статус: '+item.status+(item.public_reply?'\nОтвет команды: '+item.public_reply:'\nОтвет команды пока не опубликован.'));
+    }
 
-  } catch(err) {
-    show('lookupNotice','Проверка пока недоступна. Возможно, ещё не выполнена настройка из schema.sql. '+(err.message||''),true);
+    show(
+      'lookupNotice',
+      'Статус: ' + item.status +
+      (item.public_reply
+        ? '\nОтвет команды: ' + item.public_reply
+        : '\nОтвет команды пока не опубликован.')
+    );
+
+  } catch (err) {
+    show(
+      'lookupNotice',
+      'Проверка пока недоступна. ' + (err.message || ''),
+      true
+    );
   } finally {
-    btn.disabled=false;
+    btn.disabled = false;
+    btn.textContent = 'Проверить';
   }
 });
 </script>
