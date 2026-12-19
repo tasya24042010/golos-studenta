@@ -9,7 +9,6 @@
 <link rel="stylesheet" href="styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -21,6 +20,7 @@
     </a>
     <nav class="nav-links">
       <a href="#about">О сервисе</a>
+      <a href="#account">Личный кабинет</a>
       <a href="#send">Обращение</a>
       <a href="#status">Проверить статус</a>
     </nav>
@@ -90,6 +90,85 @@
   <div class="hero-bottom-line"></div>
 </section>
 
+<!-- ЛИЧНЫЙ КАБИНЕТ -->
+<section class="section" id="account">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span>
+      <h2>Твои обращения</h2>
+      <p class="sub">
+        Зарегистрируйся, чтобы сохранять коды обращений
+        и следить за ответами команды.
+        Отправлять обращения можно и без регистрации.
+      </p>
+    </div>
+
+    <div class="panel" id="authPanel">
+      <div class="form-top">
+        <div>
+          <span class="form-label">АККАУНТ СТУДЕНТА</span>
+          <h3>Войти или зарегистрироваться</h3>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field full">
+          <label for="authEmail">Электронная почта</label>
+          <input
+            id="authEmail"
+            type="email"
+            autocomplete="email"
+            placeholder="Введи свою почту"
+          >
+        </div>
+
+        <div class="field full">
+          <label for="authPassword">Пароль</label>
+          <input
+            id="authPassword"
+            type="password"
+            autocomplete="current-password"
+            minlength="6"
+            placeholder="Не менее 6 символов"
+          >
+        </div>
+
+        <div class="field full">
+          <div class="hero-actions">
+            <button class="btn" type="button" id="registerBtn">
+              Зарегистрироваться
+            </button><button class="btn dark" type="button" id="loginBtn">
+              Войти
+            </button>
+          </div>
+          <div class="notice" id="authNotice"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="accountPanel">
+      <div class="form-top">
+        <div>
+          <span class="form-label">ТВОЙ АККАУНТ</span>
+          <h3>Личный кабинет</h3>
+          <p id="accountEmail" class="hint"></p>
+        </div>
+        <button class="btn dark" type="button" id="logoutBtn">
+          Выйти
+        </button>
+      </div>
+
+      <div class="divider"></div>
+      <h3>История обращений</h3>
+      <p class="hint">
+        Здесь отображаются обращения, отправленные после входа
+        в аккаунт, в том числе анонимные.
+      </p>
+      <div id="myTickets">Загружаем обращения...</div>
+    </div>
+  </div>
+</section>
+
 <section class="section types-section">
   <div class="wrap">
     <div class="section-head">
@@ -137,8 +216,7 @@
     <div class="section-head">
       <span class="eyebrow">ВСЁ ПРОСТО</span>
       <h2>Как это работает</h2>
-      <p class="sub">Всего три шага, чтобы поделиться своим мнением.
-      </p>
+      <p class="sub">Всего три шага, чтобы поделиться своим мнением.</p>
     </div>
 
     <div class="process-grid">
@@ -156,7 +234,8 @@
         <h3>Сохрани код</h3>
         <p>
           После отправки появится уникальный код.
-          Он понадобится для проверки обращения.
+          Зарегистрированные пользователи также увидят его
+          в личном кабинете.
         </p>
       </article>
 
@@ -178,7 +257,8 @@
       <span class="eyebrow">МЫ НА СВЯЗИ</span>
       <h2>Отправить обращение</h2>
       <p class="sub">
-        Заполни форму. Ты можешь отправить обращение анонимно.
+        Заполни форму. Ты можешь отправить обращение анонимно
+        или указать контакты для ответа.
       </p>
     </div>
 
@@ -192,11 +272,9 @@
       </div>
 
       <div class="form-grid">
-
         <div class="field">
           <label for="kind">Тип обращения *</label>
-          <select id="kind" required>
-            <option value="">Выбери тип</option>
+          <select id="kind" required><option value="">Выбери тип</option>
             <option value="Проблема">Проблема</option>
             <option value="Предложение">Предложение</option>
             <option value="Жалоба">Жалоба</option>
@@ -246,7 +324,7 @@
           </span>
         </div>
 
-        <div class="field full" id="contactField">
+        <div class="field full hidden" id="contactField">
           <label for="contact">Контакт для ответа (необязательно)</label>
           <input
             id="contact"
@@ -264,14 +342,14 @@
           </div>
           <div class="notice" id="sendNotice"></div>
         </div>
-
       </div>
     </form>
   </div>
 </section>
 
 <section class="section status-section" id="status">
-  <div class="wrap status-wrap"><div class="status-intro">
+  <div class="wrap status-wrap">
+    <div class="status-intro">
       <span class="eyebrow">ОБРАТНАЯ СВЯЗЬ</span>
       <h2>Проверить статус обращения</h2>
       <p class="sub">
@@ -303,9 +381,7 @@
     <div class="section-head">
       <span class="eyebrow">ПОЛЕЗНАЯ ИНФОРМАЦИЯ</span>
       <h2>Частые вопросы</h2>
-      <p class="sub">
-        Ответы на вопросы о работе сервиса.
-      </p>
+      <p class="sub">Ответы на вопросы о работе сервиса.</p>
     </div>
 
     <div class="faq-list">
@@ -319,10 +395,19 @@
       </details>
 
       <details class="faq-item">
+        <summary>Обязательно ли регистрироваться?</summary>
+        <p>
+          Нет. Ты можешь отправить обращение без регистрации.
+          Но если создать аккаунт и войти, обращения будутсохраняться в личном кабинете.
+        </p>
+      </details>
+
+      <details class="faq-item">
         <summary>Зачем нужен код обращения?</summary>
         <p>
           Код позволяет найти твоё обращение и проверить его статус.
-          Обязательно сохрани его после отправки.
+          Зарегистрированные пользователи также могут найти код
+          в личном кабинете.
         </p>
       </details>
 
@@ -330,7 +415,8 @@
         <summary>Где посмотреть ответ команды?</summary>
         <p>
           Введи свой код в разделе «Проверить статус».
-          Если команда опубликует ответ, он появится там.
+          Если команда опубликует ответ, он появится там
+          и в личном кабинете зарегистрированного пользователя.
         </p>
       </details>
 
@@ -373,6 +459,7 @@ const db = clientReady
   : null;
 
 const $ = id => document.getElementById(id);
+let currentSession = null;
 
 function show(id, msg, error = false) {
   const el = $(id);
@@ -390,6 +477,185 @@ function makeCode() {
       .join('')
       .toUpperCase();
 }
+
+function setAuthView(session) {
+  currentSession = session;
+
+  if (session && session.user) {
+    $('authPanel').classList.add('hidden');
+    $('accountPanel').classList.remove('hidden');
+    $('accountEmail').textContent =
+      'Вы вошли как: ' + (session.user.email || 'пользователь');
+
+    loadMyTickets();
+  } else {
+    $('authPanel').classList.remove('hidden');
+    $('accountPanel').classList.add('hidden');
+    $('myTickets').textContent = '';
+  }
+}
+
+async function loadMyTickets() {
+  if (!db || !currentSession) return;
+
+  const container = $('myTickets');
+  container.textContent = 'Загружаем обращения...';
+
+  const { data, error } = await db
+    .from('tickets')
+    .select('code, kind, title, status, public_reply, created_at')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    container.textContent =
+      'Не удалось загрузить обращения. ' + error.message;
+    return;
+  }
+
+  container.replaceChildren();
+
+  if (!data || data.length === 0) {
+    container.textContent =
+      'Пока нет обращений. Отправь первое обращение через форму ниже.';
+    return;
+  }
+
+  data.forEach(ticket => {
+    const card = document.createElement('article');
+    card.className = 'ticket-item';
+    card.style.cssText =
+      'padding:18px;margin:14px 0;border:1px solid #dce5e9;' +
+      'border-radius:14px;background:#f4f8fa;';
+
+    const heading = document.createElement('h3');
+    heading.textContent = ticket.title || 'Обращение';
+
+    const code = document.createElement('p');
+    code.textContent = 'Код: ' + ticket.code;
+
+    const kind = document.createElement('p');
+    kind.textContent = 'Тип: ' + ticket.kind;
+
+    const status = document.createElement('p');
+    status.textContent = 'Статус: ' + ticket.status;
+
+    card.append(heading, code, kind, status);
+
+    if (ticket.public_reply) {
+      const reply = document.createElement('p');
+      reply.textContent = 'Ответ команды: ' + ticket.public_reply;
+      card.appendChild(reply);
+    } else {const waiting = document.createElement('p');
+      waiting.textContent = 'Ответ команды пока не опубликован.';
+      card.appendChild(waiting);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+$('registerBtn').addEventListener('click', async () => {
+  if (!db) {
+    show('authNotice', 'Нет подключения к Supabase.', true);
+    return;
+  }
+
+  const email = $('authEmail').value.trim();
+  const password = $('authPassword').value;
+
+  if (!email || !password) {
+    show('authNotice', 'Введи почту и пароль.', true);
+    return;
+  }
+
+  if (password.length < 6) {
+    show('authNotice', 'Пароль должен содержать не менее 6 символов.', true);
+    return;
+  }
+
+  const btn = $('registerBtn');
+  btn.disabled = true;
+  btn.textContent = 'Регистрируем...';
+
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: window.location.origin +
+          window.location.pathname
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      show('authNotice', 'Регистрация прошла успешно. Ты вошёл в аккаунт.');
+      setAuthView(data.session);
+    } else {
+      show(
+        'authNotice',
+        'Регистрация почти завершена. Проверь почту и перейди по ссылке подтверждения. После этого сможешь войти.'
+      );
+    }
+  } catch (err) {
+    show('authNotice', err.message || 'Не удалось зарегистрироваться.', true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Зарегистрироваться';
+  }
+});
+
+$('loginBtn').addEventListener('click', async () => {
+  if (!db) {
+    show('authNotice', 'Нет подключения к Supabase.', true);
+    return;
+  }
+
+  const email = $('authEmail').value.trim();
+  const password = $('authPassword').value;
+
+  if (!email || !password) {
+    show('authNotice', 'Введи почту и пароль.', true);
+    return;
+  }
+
+  const btn = $('loginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Входим...';
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    show('authNotice', 'Вход выполнен.');
+    setAuthView(data.session);
+  } catch (err) {
+    show('authNotice', err.message || 'Не удалось войти.', true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Войти';
+  }
+});
+
+$('logoutBtn').addEventListener('click', async () => {
+  if (!db) return;
+
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    show('authNotice', error.message, true);
+    return;
+  }
+
+  currentSession = null;
+  setAuthView(null);
+  show('authNotice', 'Ты вышел из аккаунта.');
+});
 
 $('anonymous').addEventListener('change', () => {
   $('contactField').classList.toggle(
@@ -426,7 +692,15 @@ $('ticketForm').addEventListener('submit', async e => {
       description: $('description').value.trim(),
       is_anonymous: anonymous,
       contact: anonymous
-        ? null: ($('contact').value.trim() || null)
+        ? null
+        : ($('contact').value.trim() || null),
+
+      // Без входа user_id будет null.
+      // При входе обращение сохранится в аккаунте,
+      // даже если пользователь выбрал анонимность.
+      user_id: currentSession
+        ? currentSession.user.id
+        : null
     };
 
     const { error } = await db.from('tickets').insert(row);
@@ -436,12 +710,17 @@ $('ticketForm').addEventListener('submit', async e => {
     show(
       'sendNotice',
       'Обращение отправлено! Твой код: ' + code +
-      '. Сохрани его — он понадобится для проверки статуса.'
-    );
+      (currentSession
+        ? '. Оно также сохранено в личном кабинете.'
+        : '. Сохрани код — без регистрации он не сохранится в личном кабинете.'));
 
     $('ticketForm').reset();
     $('anonymous').checked = true;
     $('contactField').classList.add('hidden');
+
+    if (currentSession) {
+      await loadMyTickets();
+    }
 
   } catch (err) {
     show(
@@ -515,6 +794,30 @@ $('lookupBtn').addEventListener('click', async () => {
     btn.textContent = 'Проверить';
   }
 });
+
+// При открытии сайта проверяем, есть ли активный вход.
+async function initializeAuth() {
+  if (!db) {
+    show('authNotice', 'Не удалось подключиться к Supabase.', true);
+    return;
+  }
+
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    show('authNotice', error.message, true);
+    return;
+  }
+
+  setAuthView(data.session);
+
+  db.auth.onAuthStateChange((_event, session) => {
+    currentSession = session;
+    setAuthView(session);
+  });
+}
+
+initializeAuth();
 </script>
 
 </body>
