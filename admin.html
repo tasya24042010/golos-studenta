@@ -9,191 +9,69 @@
 <script src="config.js"></script>
 
 <style>
-.admin-shell {
-  width: min(1100px, 94%);
-  margin: 30px auto;
+.admin-shell{width:min(1100px,94%);margin:30px auto}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.admin-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+.sidebar,.detail{padding:22px}
+.ticket-list{display:grid;gap:20px}
+#ticketList .ticket{
+ display:block!important;box-sizing:border-box!important;width:100%!important;
+ padding:22px!important;margin:0 0 20px 0!important;
+ border:3px solid #35b8a8!important;border-radius:18px!important;
+ background-color:#192d32!important;
+ box-shadow:0 0 0 2px rgba(53,184,168,.15)!important;transition:.2s
 }
-
-.admin-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+#ticketList .ticket:hover{border-color:#8af0df!important;background-color:#203b40!important}
+.ticket h3{margin:10px 0 6px}
+.ticket-top{display:flex;justify-content:space-between;gap:12px}
+#ticketList .ticket .open-ticket{
+ display:block!important;width:100%!important;margin-top:18px!important;
+ padding:14px!important;border:2px solid #35b8a8!important;
+ border-radius:10px!important;cursor:pointer!important;font-weight:bold
 }
-
-.admin-grid {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 20px;
+.delete-ticket{
+ width:100%;margin-top:10px;padding:12px;
+ border:1px solid #d87878;border-radius:10px;
+ background:transparent;color:#ffaaaa;cursor:pointer;font-weight:600
 }
-
-.sidebar, .detail {
-  padding: 22px;
+.delete-ticket:disabled{opacity:.5;cursor:wait}
+.detail{
+ margin-top:22px;border:2px solid #35b8a8;border-radius:18px;
+ background:var(--surface,#142126);padding:22px
 }
-
-.ticket-list {
-  display: grid;
-  gap: 20px;
+.detail-heading{color:#55d6c3;margin-top:22px}
+.info-card{
+ border:1px solid rgba(53,184,168,.4);border-radius:14px;
+ padding:16px;margin:18px 0;background:rgba(53,184,168,.06)
 }
-
-/* Карточки обращений */
-#ticketList .ticket {
-  display: block !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  padding: 22px !important;
-  margin: 0 0 20px 0 !important;
-  border: 3px solid #35b8a8 !important;
-  border-radius: 18px !important;
-  background-color: #192d32 !important;
-  box-shadow: 0 0 0 2px rgba(53,184,168,.15) !important;
-  transition: .2s;
+.info-row{
+ display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;
+ border-bottom:1px solid rgba(53,184,168,.2);line-height:1.5
 }
-
-#ticketList .ticket:hover {
-  border-color: #8af0df !important;
-  background-color: #203b40 !important;
+.info-row:last-child{border-bottom:none}
+.info-label{color:#55d6c3;font-weight:700;min-width:125px}
+.info-value{color:var(--text,#fff);overflow-wrap:anywhere}
+.message-card{
+ padding:18px;border:1px solid rgba(53,184,168,.4);
+ border-left:4px solid #35b8a8;border-radius:12px;
+ background:rgba(53,184,168,.06);margin:12px 0 22px;
+ white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65
 }
-
-.ticket h3 {
-  margin: 10px 0 6px;
+.detail-actions{display:grid;gap:16px;margin-top:20px}
+#ticketDetail textarea{width:100%;min-height:130px;box-sizing:border-box}
+#saveTicket{width:100%;margin-top:18px}
+.ticket-photo{
+ display:block;width:100%;max-width:520px;max-height:420px;
+ object-fit:contain;margin:14px 0;border-radius:12px;border:2px solid #35b8a8
 }
-
-.ticket-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-#ticketList .ticket .open-ticket {
-  display: block !important;
-  width: 100% !important;
-  margin-top: 18px !important;
-  padding: 14px !important;
-  border: 2px solid #35b8a8 !important;
-  border-radius: 10px !important;
-  cursor: pointer !important;
-  font-weight: bold;
-}
-
-/* Открытое обращение */
-.detail {
-  margin-top: 22px;
-  border: 2px solid #35b8a8;
-  border-radius: 18px;
-  background: var(--surface, #142126);
-  padding: 22px;
-}
-
-.detail-heading {
-  color: #55d6c3;
-  margin-top: 22px;
-}
-
-.info-card {
-  border: 1px solid rgba(53,184,168,.4);
-  border-radius: 14px;
-  padding: 16px;
-  margin: 18px 0;
-  background: rgba(53,184,168,.06);
-}
-
-.info-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(53,184,168,.2);
-  line-height: 1.5;
-}
-
-.info-row:last-child {
-  border-bottom: none;
-}
-
-.info-label {
-  color: #55d6c3;
-  font-weight: 700;
-  min-width: 125px;
-}
-
-.info-value {
-  color: var(--text, #fff);
-  overflow-wrap: anywhere;
-}
-
-.message-card {
-  padding: 18px;
-  border: 1px solid rgba(53,184,168,.4);
-  border-left: 4px solid #35b8a8;
-  border-radius: 12px;
-  background: rgba(53,184,168,.06);
-  margin: 12px 0 22px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.65;
-}
-
-.detail-actions {
-  display: grid;
-  gap: 16px;
-  margin-top: 20px;
-}
-
-#ticketDetail textarea {
-  width: 100%;
-  min-height: 130px;
-  box-sizing: border-box;
-}
-
-#saveTicket {
-  width: 100%;
-  margin-top: 18px;
-}
-
-.ticket-photo {
-  display: block;
-  width: 100%;
-  max-width: 520px;
-  max-height: 420px;
-  object-fit: contain;
-  margin: 14px 0;
-  border-radius: 12px;
-  border: 2px solid #35b8a8;
-}
-
-.photo-link {
-  display: inline-block;
-  margin: 8px 0;
-  color: #55d6c3;
-}
-
-.photo-error {
-  color: #e99;
-}
-
-button:disabled {
-  opacity: .55;
-  cursor: wait;
-}
-
-@media (max-width: 700px) {
-  .admin-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-head, .ticket-top {
-    align-items: flex-start;
-  }
-
-  .detail-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .info-label {
-    min-width: 105px;
-  }
+.photo-link{display:inline-block;margin:8px 0;color:#55d6c3}
+.photo-error{color:#e99}
+button:disabled{opacity:.55;cursor:wait}
+@media(max-width:700px){
+ .admin-grid{grid-template-columns:1fr}
+ .admin-head,.ticket-top{align-items:flex-start}
+ .detail-grid{grid-template-columns:1fr}
+ .info-label{min-width:105px}
 }
 </style>
 </head>
@@ -202,375 +80,319 @@ button:disabled {
 <main class="admin-shell">
 
 <section class="panel login" id="loginPanel">
-  <div class="brand">
-    <div class="logo">Г</div>
-    <span>Голос студента</span>
-  </div>
-
-  <h1>Кабинет команды</h1>
-  <p class="muted">Войди с помощью своего командного аккаунта.</p>
-
-  <form id="loginForm">
-    <div class="field">
-      <label for="email">Электронная почта</label>
-      <input id="email" type="email" autocomplete="username" required>
-    </div>
-
-    <div class="field">
-      <label for="password">Пароль</label>
-      <input id="password" type="password" autocomplete="current-password" required>
-    </div>
-
-    <button class="btn dark" style="width:100%">Войти</button>
-    <div class="notice" id="loginNotice"></div>
-  </form>
+  <div class="brand"><div class="logo">Г</div><span>Голос студента</span></div>
+  <h1>Кабинет команды</h1>
+  <p class="muted">Войди с помощью своего командного аккаунта.</p>
+  <form id="loginForm">
+    <div class="field">
+      <label for="email">Электронная почта</label>
+      <input id="email" type="email" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="password">Пароль</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn dark" style="width:100%">Войти</button>
+    <div class="notice" id="loginNotice"></div>
+  </form>
 </section>
 
 <section id="dashboard" class="hidden">
-  <div class="admin-head">
-    <div>
-      <span class="eyebrow">Закрытая зона</span>
-      <h1>Кабинет команды</h1>
-      <div class="muted" id="userLabel"></div>
-    </div>
-    <button class="btn light" id="logoutBtn">Выйти</button>
-  </div>
+  <div class="admin-head">
+    <div>
+      <span class="eyebrow">Закрытая зона</span>
+      <h1>Кабинет команды</h1>
+      <div class="muted" id="userLabel"></div>
+    </div>
+    <button class="btn light" id="logoutBtn">Выйти</button>
+  </div>
 
-  <div class="admin-grid">
-    <aside class="panel sidebar">
-      <h3>Голос студента</h3>
-      <p>Здесь собраны обращения студентов. Открывай обращение, обновляй статус и публикуй ответ.</p>
-      <div class="hint">Доступ только для аккаунтов из team_members.</div>
-    </aside>
+  <div class="admin-grid">
+    <aside class="panel sidebar">
+      <h3>Голос студента</h3>
+      <p>Здесь собраны обращения студентов. Открывай обращение, обновляй статус и публикуй ответ.</p>
+      <div class="hint">Доступ только для аккаунтов из team_members.</div>
+      <p class="hint">Удаление из истории скрывает обращение только в твоём аккаунте. Оно остаётся в общей базе.</p>
+    </aside>
 
-    <div class="content">
-      <div class="toolbar" style="display:flex;gap:10px;margin-bottom:16px">
-        <select id="statusFilter" style="flex:1">
-          <option value="">Все статусы</option>
-          <option value="Новое">Новое</option>
-          <option value="В работе">В работе</option>
-          <option value="Решено">Решено</option>
-          <option value="Отклонено">Отклонено</option>
-        </select>
-        <button class="btn light" id="refreshBtn">Обновить</button>
-      </div>
+    <div class="content">
+      <div class="toolbar" style="display:flex;gap:10px;margin-bottom:16px">
+        <select id="statusFilter" style="flex:1">
+          <option value="">Все статусы</option>
+          <option value="Новое">Новое</option>
+          <option value="В работе">В работе</option>
+          <option value="Решено">Решено</option>
+          <option value="Отклонено">Отклонено</option>
+        </select>
+        <button class="btn light" id="refreshBtn">Обновить</button>
+      </div>
 
-      <div id="ticketList" class="ticket-list">
-        <div class="empty">Загрузка обращений...</div>
-      </div>
-
-      <div id="ticketDetail" class="detail hidden"></div>
-    </div>
-  </div>
+      <div id="ticketList" class="ticket-list">
+        <div class="empty">Загрузка обращений...</div>
+      </div>
+      <div id="ticketDetail" class="detail hidden"></div>
+    </div>
+  </div>
 </section>
 </main>
 
 <script>
-const ready =
-  window.supabase &&
-  window.SUPABASE_URL &&
-  window.SUPABASE_ANON_KEY &&
-  !window.SUPABASE_ANON_KEY.startsWith('ВСТАВЬТЕ');
+const ready=window.supabase&&window.SUPABASE_URL&&window.SUPABASE_ANON_KEY&&
+ !window.SUPABASE_ANON_KEY.startsWith('ВСТАВЬТЕ');
 
-const db = ready
-  ? window.supabase.createClient(
-      window.SUPABASE_URL,
-      window.SUPABASE_ANON_KEY
-    )
-  : null;
+const db=ready?window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY):null;
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
+let current=null;
+let tickets=[];
+let hiddenTicketIds=new Set();
 
-let current = null;
-let tickets = [];
-
-function note(id, msg, err = false) {
-  const el = $(id);
-  if (!el) return;
-  el.textContent = msg;
-  el.className = 'notice' + (err ? ' error' : '');
-  el.style.display = 'block';
+function note(id,msg,err=false){
+ const el=$(id);
+ if(!el)return;
+ el.textContent=msg;
+ el.className='notice'+(err?' error':'');
+ el.style.display='block';
 }
 
-function esc(value) {
-  return String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[c]));
+function esc(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
 }
 
-async function checkSession() {
-  if (!db) {
-    note('loginNotice', 'Проверь настройки Supabase в config.js.', true);
-    return;
-  }
-
-  const { data, error } = await db.auth.getSession();
-
-  if (error) {
-    note('loginNotice', error.message, true);
-    return;
-  }
-
-  if (data.session) await enter(data.session);
+async function checkSession(){
+ if(!db){note('loginNotice','Проверь настройки Supabase в config.js.',true);return}
+ const {data,error}=await db.auth.getSession();
+ if(error){note('loginNotice',error.message,true);return}
+ if(data.session)await enter(data.session);
 }
 
-async function enter(session) {
-  const { data: member, error } = await db
-    .from('team_members')
-    .select('role')
-    .eq('user_id', session.user.id)
-    .maybeSingle();
+async function enter(session){
+ const {data:member,error}=await db.from('team_members')
+  .select('role').eq('user_id',session.user.id).maybeSingle();
 
-  if (error || !member) {
-    await db.auth.signOut();
-    $('dashboard').classList.add('hidden');
-    $('loginPanel').classList.remove('hidden');
-    note('loginNotice', 'У этого аккаунта нет доступа к кабинету команды.', true);
-    return;
-  }
+ if(error||!member){
+  await db.auth.signOut();
+  $('dashboard').classList.add('hidden');
+  $('loginPanel').classList.remove('hidden');
+  note('loginNotice','У этого аккаунта нет доступа к кабинету команды.',true);
+  return;
+ }
 
-  current = session;
-  $('loginPanel').classList.add('hidden');
-  $('dashboard').classList.remove('hidden');
-  $('userLabel').textContent = session.user.email + ' · ' + member.role;
-
-  await loadTickets();
+ current=session;
+ $('loginPanel').classList.add('hidden');
+ $('dashboard').classList.remove('hidden');
+ $('userLabel').textContent=session.user.email+' · '+member.role;
+ await loadTickets();
 }
 
-$('loginForm').addEventListener('submit', async e => {
-  e.preventDefault();
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!db){note('loginNotice','Проверь настройки Supabase в config.js.',true);return}
 
-  if (!db) {
-    note('loginNotice', 'Проверь настройки Supabase в config.js.', true);
-    return;
-  }
-
-  const { data, error } = await db.auth.signInWithPassword({
-    email: $('email').value,
-    password: $('password').value
-  });
-
-  if (error) {
-    note('loginNotice', 'Не удалось войти: ' + error.message, true);
-    return;
-  }
-
-  await enter(data.session);
+ const {data,error}=await db.auth.signInWithPassword({
+  email:$('email').value,password:$('password').value
+ });
+ if(error){note('loginNotice','Не удалось войти: '+error.message,true);return}
+ await enter(data.session);
 });
 
-$('logoutBtn').onclick = async () => {
-  await db.auth.signOut();
-  current = null;
-  $('dashboard').classList.add('hidden');
-  $('loginPanel').classList.remove('hidden');
+$('logoutBtn').onclick=async()=>{
+ await db.auth.signOut();
+ current=null;
+ tickets=[];
+ hiddenTicketIds.clear();
+ $('dashboard').classList.add('hidden');
+ $('loginPanel').classList.remove('hidden');
 };
 
-async function loadTickets() {
-  $('ticketList').innerHTML = '<div class="empty">Загрузка обращений...</div>';
-  $('ticketDetail').classList.add('hidden');
+async function loadTickets(){
+ if(!current)return;
 
-  const { data, error } = await db
-    .from('tickets')
-    .select('id,code,kind,category,title,description,is_anonymous,contact,status,public_reply,created_at,updated_at,photo_url')
-    .order('created_at', { ascending: false });
+ $('ticketList').innerHTML='<div class="empty">Загрузка обращений...</div>';
+ $('ticketDetail').classList.add('hidden');
 
-  if (error) {
-    $('ticketList').textContent = 'Не удалось загрузить обращения: ' + error.message;
-    return;
-  }
+ const {data,error}=await db.from('tickets')
+  .select('id,code,kind,category,title,description,is_anonymous,contact,status,public_reply,created_at,updated_at,photo_url')
+  .order('created_at',{ascending:false});
 
-  tickets = data || [];
-  renderList();
+ if(error){
+  $('ticketList').textContent='Не удалось загрузить обращения: '+error.message;
+  return;
+ }
+
+ const {data:hiddenRows,error:hiddenError}=await db.from('ticket_hidden')
+  .select('ticket_id').eq('user_id',current.user.id);
+
+ if(hiddenError){
+  $('ticketList').textContent='Не удалось загрузить скрытые обращения: '+hiddenError.message;
+  return;
+ }
+
+ hiddenTicketIds=new Set((hiddenRows||[]).map(row=>String(row.ticket_id)));
+ tickets=(data||[]).filter(t=>!hiddenTicketIds.has(String(t.id)));
+ renderList();
 }
 
-function renderList() {
-  const filter = $('statusFilter').value;
-  const list = tickets.filter(t => !filter || t.status === filter);
+function renderList(){
+ const filter=$('statusFilter').value;
+ const list=tickets.filter(t=>!filter||t.status===filter);
 
-  if (!list.length) {
-    $('ticketList').innerHTML = '<div class="empty">Обращений пока нет.</div>';
-    return;
-  }
+ if(!list.length){
+  $('ticketList').innerHTML='<div class="empty">Обращений пока нет.</div>';
+  return;
+ }
 
-  $('ticketList').innerHTML = list.map(t => `
-    <article class="ticket">
-      <div class="ticket-top">
-        <div>
-          <span class="pill">${esc(t.kind)}</span>
-          <h3>${esc(t.title)}</h3>
-          <p>${esc(t.code)} · ${new Date(t.created_at).toLocaleString('ru-RU')}</p>
-        </div>
-        <span class="pill">${esc(t.status)}</span>
-      </div>
-
-      <p>${esc((t.description || '').slice(0, 180))}${(t.description || '').length > 180 ? '…' : ''}</p>
-
-      ${t.photo_url ? '<span class="pill">Есть фотография</span>' : ''}
-
-      <button class="btn open-ticket" type="button" data-open-ticket="${esc(t.id)}">
-        Открыть обращение
-      </button>
-    </article>
-  `).join('');
+ $('ticketList').innerHTML=list.map(t=>`
+  <article class="ticket">
+   <div class="ticket-top">
+    <div>
+     <span class="pill">${esc(t.kind)}</span>
+     <h3>${esc(t.title)}</h3>
+     <p>${esc(t.code)} · ${new Date(t.created_at).toLocaleString('ru-RU')}</p>
+    </div>
+    <span class="pill">${esc(t.status)}</span>
+   </div>
+   <p>${esc((t.description||'').slice(0,180))}${(t.description||'').length>180?'…':''}</p>
+   ${t.photo_url?'<span class="pill">Есть фотография</span>':''}
+   <button class="btn open-ticket" type="button" data-open-ticket="${esc(t.id)}">Открыть обращение</button>
+   <button class="delete-ticket" type="button" data-hide-ticket="${esc(t.id)}">Удалить из моей истории</button>
+  </article>
+ `).join('');
 }
 
-$('ticketList').addEventListener('click', event => {
-  const button = event.target.closest('[data-open-ticket]');
-  if (!button) return;
-  openDetail(button.dataset.openTicket);
+$('ticketList').addEventListener('click',event=>{
+ const deleteButton=event.target.closest('[data-hide-ticket]');
+ if(deleteButton){
+  hideTicket(deleteButton.dataset.hideTicket,deleteButton);
+  return;
+ }
+ const openButton=event.target.closest('[data-open-ticket]');
+ if(openButton)openDetail(openButton.dataset.openTicket);
 });
 
-async function openDetail(id) {
-  const t = tickets.find(item => String(item.id) === String(id));
-  if (!t) return;
+async function hideTicket(ticketId,button){
+ if(!current)return;
+ if(!confirm('Убрать это обращение только из твоей истории? Само обращение останется в общей базе.'))return;
 
-  const detail = $('ticketDetail');
-  detail.classList.remove('hidden');
+ button.disabled=true;
+ button.textContent='Удаляем...';
 
-  detail.innerHTML = `
-    <h2 class="detail-heading">${esc(t.title)}</h2>
+ const {error}=await db.from('ticket_hidden').insert({
+  user_id:current.user.id,
+  ticket_id:ticketId
+ });
 
-    <h3 class="detail-heading">Информация об обращении</h3>
+ if(error){
+  alert('Не удалось убрать обращение: '+error.message);
+  button.disabled=false;
+  button.textContent='Удалить из моей истории';
+  return;
+ }
 
-    <div class="info-card">
-      <div class="info-row">
-        <span class="info-label">Код:</span>
-        <span class="info-value">${esc(t.code)}</span>
-      </div>
-
-      <div class="info-row">
-        <span class="info-label">Тип:</span>
-        <span class="info-value">${esc(t.kind)}</span>
-      </div>
-
-      <div class="info-row">
-        <span class="info-label">Категория:</span>
-        <span class="info-value">${esc(t.category || 'Не указана')}</span>
-      </div>
-
-      <div class="info-row">
-        <span class="info-label">Автор:</span>
-        <span class="info-value">${t.is_anonymous ? 'Анонимно' : 'Не анонимно'}</span>
-      </div>
-
-      <div class="info-row">
-        <span class="info-label">Контакт:</span>
-        <span class="info-value">${t.is_anonymous ? 'Не показывается' : esc(t.contact || 'Не указан')}</span>
-      </div>
-
-      <div class="info-row">
-        <span class="info-label">Дата:</span>
-        <span class="info-value">${new Date(t.created_at).toLocaleString('ru-RU')}</span>
-      </div>
-
-      <div class="info-row">
-        <span class="info-label">Статус:</span>
-        <span class="info-value">${esc(t.status)}</span>
-      </div>
-    </div>
-
-    <h3 class="detail-heading">Текст обращения</h3>
-    <div class="message-card">${esc(t.description)}</div>
-
-    <div id="photoContainer"></div>
-
-    <h3 class="detail-heading">Ответ и обработка обращения</h3>
-
-    <div class="detail-actions">
-      <div class="field">
-        <label for="newStatus">Новый статус:</label>
-        <select id="newStatus">
-          ${['Новое', 'В работе', 'Решено', 'Отклонено'].map(s =>
-            `<option value="${s}" ${t.status === s ? 'selected' : ''}>${s}</option>`
-          ).join('')}
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="reply">Публичный ответ студенту:</label>
-        <textarea id="reply" placeholder="Напиши ответ, который увидит студент...">${esc(t.public_reply || '')}</textarea>
-      </div>
-    </div>
-
-    <button class="btn" id="saveTicket" type="button">
-      Сохранить изменения
-    </button>
-
-    <div class="notice" id="saveNotice"></div>
-  `;
-
-  detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  $('saveTicket').onclick = () => saveTicket(t.id);
-
-  if (t.photo_url) {
-    const container = $('photoContainer');
-    container.textContent = 'Загружаем фотографию...';
-
-    const { data, error } = await db.storage
-      .from('ticket-photos')
-      .createSignedUrl(t.photo_url, 3600);
-
-    container.replaceChildren();
-
-    if (error || !data?.signedUrl) {
-      const message = document.createElement('p');
-      message.className = 'photo-error';
-      message.textContent =
-        'Не удалось открыть фотографию: ' +
-        (error?.message || 'ссылка недоступна');
-      container.append(message);
-    } else {
-      const heading = document.createElement('h3');
-      heading.className = 'detail-heading';
-      heading.textContent = 'Фотография к обращению';
-
-      const img = document.createElement('img');
-      img.className = 'ticket-photo';
-      img.src = data.signedUrl;
-      img.alt = 'Фотография к обращению';
-
-      const link = document.createElement('a');
-      link.className = 'photo-link';
-      link.href = data.signedUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Открыть фотографию отдельно';
-
-      container.append(heading, img, link);
-    }
-  }
+ await loadTickets();
 }
 
-async function saveTicket(id) {
-  const button = $('saveTicket');
-  button.disabled = true;
+async function openDetail(id){
+ const t=tickets.find(item=>String(item.id)===String(id));
+ if(!t)return;
 
-  const { error } = await db
-    .from('tickets')
-    .update({
-      status: $('newStatus').value,
-      public_reply: $('reply').value.trim() || null,
-      updated_at: new Date().toISOString()
-    })
-    .eq('id', id);
+ const detail=$('ticketDetail');
+ detail.classList.remove('hidden');
 
-  if (error) {
-    note('saveNotice', 'Не удалось сохранить: ' + error.message, true);
-    button.disabled = false;
-    return;
-  }
+ detail.innerHTML=`
+  <h2 class="detail-heading">${esc(t.title)}</h2>
+  <h3 class="detail-heading">Информация об обращении</h3>
+  <div class="info-card">
+   <div class="info-row"><span class="info-label">Код:</span><span class="info-value">${esc(t.code)}</span></div>
+   <div class="info-row"><span class="info-label">Тип:</span><span class="info-value">${esc(t.kind)}</span></div>
+   <div class="info-row"><span class="info-label">Категория:</span><span class="info-value">${esc(t.category||'Не указана')}</span></div>
+   <div class="info-row"><span class="info-label">Автор:</span><span class="info-value">${t.is_anonymous?'Анонимно':'Не анонимно'}</span></div>
+   <div class="info-row"><span class="info-label">Контакт:</span><span class="info-value">${t.is_anonymous?'Не показывается':esc(t.contact||'Не указан')}</span></div>
+   <div class="info-row"><span class="info-label">Дата:</span><span class="info-value">${new Date(t.created_at).toLocaleString('ru-RU')}</span></div>
+   <div class="info-row"><span class="info-label">Статус:</span><span class="info-value">${esc(t.status)}</span></div>
+  </div>
+  <h3 class="detail-heading">Текст обращения</h3>
+  <div class="message-card">${esc(t.description)}</div>
+  <div id="photoContainer"></div>
+  <h3 class="detail-heading">Ответ и обработка обращения</h3>
+  <div class="detail-actions">
+   <div class="field">
+    <label for="newStatus">Новый статус:</label>
+    <select id="newStatus">
+     ${['Новое','В работе','Решено','Отклонено'].map(s=>`<option value="${s}" ${t.status===s?'selected':''}>${s}</option>`).join('')}
+    </select>
+   </div>
+   <div class="field">
+    <label for="reply">Публичный ответ студенту:</label>
+    <textarea id="reply" placeholder="Напиши ответ, который увидит студент...">${esc(t.public_reply||'')}</textarea>
+   </div>
+  </div>
+  <button class="btn" id="saveTicket" type="button">Сохранить изменения</button>
+  <div class="notice" id="saveNotice"></div>
+ `;
 
-  note('saveNotice', 'Изменения сохранены.');
-  await loadTickets();
-  await openDetail(id);
+ detail.scrollIntoView({behavior:'smooth',block:'start'});
+ $('saveTicket').onclick=()=>saveTicket(t.id);
+
+ if(t.photo_url){
+  const container=$('photoContainer');
+  container.textContent='Загружаем фотографию...';
+
+  const {data,error}=await db.storage.from('ticket-photos').createSignedUrl(t.photo_url,3600);
+  container.replaceChildren();
+
+  if(error||!data?.signedUrl){
+   const message=document.createElement('p');
+   message.className='photo-error';
+   message.textContent='Не удалось открыть фотографию: '+(error?.message||'ссылка недоступна');
+   container.append(message);
+  }else{
+   const heading=document.createElement('h3');
+   heading.className='detail-heading';
+   heading.textContent='Фотография к обращению';
+
+   const img=document.createElement('img');
+   img.className='ticket-photo';
+   img.src=data.signedUrl;
+   img.alt='Фотография к обращению';
+
+   const link=document.createElement('a');
+   link.className='photo-link';
+   link.href=data.signedUrl;
+   link.target='_blank';
+   link.rel='noopener noreferrer';
+   link.textContent='Открыть фотографию отдельно';
+
+   container.append(heading,img,link);
+  }
+ }
 }
 
-$('statusFilter').onchange = renderList;
-$('refreshBtn').onclick = loadTickets;
+async function saveTicket(id){
+ const button=$('saveTicket');
+ button.disabled=true;
+
+ const {error}=await db.from('tickets').update({
+  status:$('newStatus').value,
+  public_reply:$('reply').value.trim()||null,
+  updated_at:new Date().toISOString()
+ }).eq('id',id);
+
+ if(error){
+  note('saveNotice','Не удалось сохранить: '+error.message,true);
+  button.disabled=false;
+  return;
+ }
+
+ note('saveNotice','Изменения сохранены.');
+ await loadTickets();
+ await openDetail(id);
+}
+
+$('statusFilter').onchange=renderList;
+$('refreshBtn').onclick=loadTickets;
 
 checkSession();
 </script>
