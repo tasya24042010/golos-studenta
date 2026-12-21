@@ -54,71 +54,83 @@
 .photo-frame{padding:16px;border:2px solid rgba(53,184,168,.4);border-radius:15px;margin:16px 0;background:#142126}
 .empty{padding:30px 20px;border:1px dashed rgba(53,184,168,.4);border-radius:16px;background:#10191d;color:#a5b8b8;text-align:center}
 
-/* Компактная форма входа — приоритет над общими стилями */
+/* Увеличенная карточка входа с компактными промежутками */
 #loginPanel.login{
-  max-width:500px!important;
-  margin:24px auto!important;
-  padding:18px 30px!important;
+  width:min(560px,94%)!important;
+  max-width:560px!important;
+  margin:38px auto!important;
+  padding:30px 34px!important;
   box-sizing:border-box!important;
 }
+
 #loginPanel .brand{
-  margin:0 0 8px!important;
+  margin:0 0 12px!important;
   padding:0!important;
   gap:8px!important;
   min-height:0!important;
 }
+
 #loginPanel h1{
-  margin:8px 0 6px!important;
+  margin:12px 0 7px!important;
   padding:0!important;
-  line-height:1.2!important;
+  line-height:1.25!important;
+  font-size:clamp(27px,4vw,34px)!important;
 }
+
 #loginPanel>p{
-  margin:0 0 10px!important;
+  margin:0 0 12px!important;
   padding:0!important;
-  line-height:1.4!important;
+  line-height:1.5!important;
 }
+
 #loginPanel form{
   display:grid!important;
   grid-template-columns:1fr!important;
-  gap:8px!important;
+  gap:10px!important;
   margin:0!important;
   padding:0!important;
 }
+
 #loginPanel .field{
   display:flex!important;
   flex-direction:column!important;
-  gap:4px!important;
+  gap:5px!important;
   margin:0!important;
   padding:0!important;
 }
+
 #loginPanel label{
   display:block!important;
   margin:0!important;
   padding:0!important;
-  line-height:1.3!important;
+  line-height:1.4!important;
 }
+
 #loginPanel input{
   display:block!important;
   width:100%!important;
-  min-height:40px!important;
-  height:40px!important;
+  min-height:46px!important;
+  height:46px!important;
   box-sizing:border-box!important;
   margin:0!important;
-  padding:9px 12px!important;
+  padding:10px 13px!important;
 }
+
 #loginPanel button{
   display:block!important;
   width:100%!important;
-  min-height:42px!important;
-  height:42px!important;
+  min-height:46px!important;
+  height:46px!important;
   box-sizing:border-box!important;
-  margin:2px 0 0!important;
-  padding:9px 14px!important;
+  margin:3px 0 0!important;
+  padding:10px 14px!important;
 }
+
 #loginPanel .notice{
   margin:3px 0 0!important;
   padding:0!important;
 }
+
 .hidden{display:none!important}
 button:disabled{opacity:.55;cursor:wait}
 
@@ -126,6 +138,7 @@ button:disabled{opacity:.55;cursor:wait}
   .admin-grid{grid-template-columns:1fr}
   .sidebar{position:static}
 }
+
 @media(max-width:600px){
   .admin-shell{width:calc(100% - 24px);margin:18px auto 45px}
   .admin-head{align-items:flex-start;flex-direction:column;padding:20px}
@@ -135,7 +148,12 @@ button:disabled{opacity:.55;cursor:wait}
   .ticket-actions{grid-template-columns:1fr}
   #ticketList .ticket{padding:18px}
   .info-label{min-width:100%}
-  #loginPanel.login{margin:20px auto!important;padding:17px 20px!important}
+  #loginPanel.login{
+    width:calc(100% - 24px)!important;
+    max-width:560px!important;
+    margin:24px auto!important;
+    padding:25px 22px!important;
+  }
 }
 </style>
 </head>
@@ -489,4 +507,3 @@ checkSession();
 </script>
 </body>
 </html>
-
