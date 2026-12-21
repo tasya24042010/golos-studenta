@@ -18,13 +18,15 @@
       <span class="logo logo-word">ИТ.Москва</span>
       <span>Голос студента</span>
     </a>
+
     <nav class="nav-links">
       <a href="#about">О сервисе</a>
       <a href="#send">Обращение</a>
       <a href="#status">Проверить статус</a>
       <a href="account.html">Личный кабинет</a>
     </nav>
-    <a class="nav-cta" href="#send">Написать нам</a>
+
+    <a class="nav-cta" href="account.html">Личный кабинет</a>
   </div>
 </header>
 
@@ -379,7 +381,6 @@ $('ticketForm').addEventListener('submit', async e => {
     const code = makeCode();
     const anonymous = $('anonymous').checked;
 
-    // Если студент вошёл в аккаунт, связываем обращение с ним.
     const { data: sessionData, error: sessionError } =
       await db.auth.getSession();
 
