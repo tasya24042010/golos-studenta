@@ -9,6 +9,46 @@
 <script src="config.js"></script>
 
 <style>
+.admin-shell {
+  width: min(1100px, 94%);
+  margin: 30px auto;
+}
+.admin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.admin-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 20px;
+}
+.sidebar, .detail {
+  padding: 22px;
+}
+.ticket-list {
+  display: grid;
+  gap: 14px;
+}
+.ticket {
+  padding: 18px;
+  border: 1px solid var(--border, #345);
+  border-radius: 14px;
+  background: var(--surface, #142126);
+}
+.ticket h3 {
+  margin: 10px 0 6px;
+}
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ticket button {
+  margin-top: 12px;
+}
 .ticket-photo {
   display: block;
   width: 100%;
@@ -17,16 +57,72 @@
   object-fit: contain;
   margin: 14px 0;
   border-radius: 12px;
-  border: 1px solid var(--border, rgba(157,202,198,.14));
-  background: var(--surface-2, #142126);
+}
+.detail {
+  margin-top: 22px;
+  border: 1px solid var(--border, #345);
+  border-radius: 16px;
+  background: var(--surface, #142126);
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.detail-box {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface-2, #1b2b30);
+  overflow-wrap: anywhere;
+}
+.detail-box small {
+  display: block;
+  margin-bottom: 5px;
+  opacity: .7;
+}
+.detail-actions {
+  display: grid;
+  gap: 14px;
 }
 .photo-link {
   display: inline-block;
+  margin: 8px 0;
   color: var(--accent, #25c9b5);
-  margin-top: 8px;
 }
 .photo-error {
-  color: var(--muted, #91a5a6);
+  color: #e99;
+}
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.toolbar select {
+  flex: 1;
+}
+#ticketDetail textarea {
+  width: 100%;
+  min-height: 130px;
+  box-sizing: border-box;
+}
+.open-ticket {
+  margin-top: 12px;
+}
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+@media (max-width: 700px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-head, .ticket-top {
+    align-items: flex-start;
+  }
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -66,17 +162,13 @@
       <h1>Кабинет команды</h1>
       <div class="muted" id="userLabel"></div>
     </div>
-
     <button class="btn light" id="logoutBtn">Выйти</button>
   </div>
 
   <div class="admin-grid">
     <aside class="panel sidebar">
       <h3>Голос студента</h3>
-      <p>
-        Здесь собраны обращения студентов. Открывай карточку,
-        обновляй статус и публикуй ответ.
-      </p>
+      <p>Здесь собраны обращения студентов. Открывай обращение, обновляй статус и публикуй ответ.</p>
       <div class="hint">Доступ только для аккаунтов из team_members.</div>
     </aside>
 
@@ -89,7 +181,6 @@
           <option>Решено</option>
           <option>Отклонено</option>
         </select>
-
         <button class="btn light" id="refreshBtn">Обновить</button>
       </div>
 
@@ -101,7 +192,6 @@
     </div>
   </div>
 </section>
-
 </main>
 
 <script>
@@ -124,14 +214,15 @@ let current = null;
 let tickets = [];
 
 function note(id, msg, err = false) {
-  const e = $(id);
-  e.textContent = msg;
-  e.className = 'notice' + (err ? ' error' : '');
-  e.style.display = 'block';
+  const el = $(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'notice' + (err ? ' error' : '');
+  el.style.display = 'block';
 }
 
-function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
@@ -142,19 +233,18 @@ function esc(s) {
 
 async function checkSession() {
   if (!db) {
-    note(
-      'loginNotice',
-      'Добавьте публичный ключ Supabase в config.js.',
-      true
-    );
+    note('loginNotice', 'Проверь настройки Supabase в config.js.', true);
     return;
   }
 
-  const { data: { session } } = await db.auth.getSession();
+  const { data, error } = await db.auth.getSession();
 
-  if (session) {
-    await enter(session);
+  if (error) {
+    note('loginNotice', error.message, true);
+    return;
   }
+
+  if (data.session) await enter(data.session);
 }
 
 async function enter(session) {
@@ -166,26 +256,16 @@ async function enter(session) {
 
   if (error || !member) {
     await db.auth.signOut();
-
     $('dashboard').classList.add('hidden');
     $('loginPanel').classList.remove('hidden');
-
-    note(
-      'loginNotice',
-      'У этого аккаунта нет доступа к кабинету команды.',
-      true
-    );
-
+    note('loginNotice', 'У этого аккаунта нет доступа к кабинету команды.', true);
     return;
   }
 
   current = session;
-
   $('loginPanel').classList.add('hidden');
   $('dashboard').classList.remove('hidden');
-
-  $('userLabel').textContent =
-    session.user.email + ' · ' + member.role;
+  $('userLabel').textContent = session.user.email + ' · ' + member.role;
 
   await loadTickets();
 }
@@ -194,11 +274,7 @@ $('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
 
   if (!db) {
-    note(
-      'loginNotice',
-      'Добавьте публичный ключ Supabase в config.js.',
-      true
-    );
+    note('loginNotice', 'Проверь настройки Supabase в config.js.', true);
     return;
   }
 
@@ -217,29 +293,22 @@ $('loginForm').addEventListener('submit', async e => {
 
 $('logoutBtn').onclick = async () => {
   await db.auth.signOut();
-
   current = null;
-
   $('dashboard').classList.add('hidden');
   $('loginPanel').classList.remove('hidden');
 };
 
 async function loadTickets() {
-  $('ticketList').innerHTML =
-    '<div class="empty">Загрузка...</div>';
-
+  $('ticketList').innerHTML = '<div class="empty">Загрузка обращений...</div>';
   $('ticketDetail').classList.add('hidden');
 
   const { data, error } = await db
     .from('tickets')
-    .select(
-      'id,code,kind,category,title,description,is_anonymous,contact,status,public_reply,created_at,updated_at,photo_url'
-    )
+    .select('id,code,kind,category,title,description,is_anonymous,contact,status,public_reply,created_at,updated_at,photo_url')
     .order('created_at', { ascending: false });
 
   if (error) {
-    $('ticketList').textContent =
-      'Не удалось загрузить обращения: ' + error.message;
+    $('ticketList').textContent = 'Не удалось загрузить обращения: ' + error.message;
     return;
   }
 
@@ -248,93 +317,63 @@ async function loadTickets() {
 }
 
 function renderList() {
-  const f = $('statusFilter').value;
-  const arr = tickets.filter(t => !f || t.status === f);
+  const filter = $('statusFilter').value;
+  const list = tickets.filter(t => !filter || t.status === filter);
 
-  if (!arr.length) {
-    $('ticketList').innerHTML =
-      '<div class="empty">Обращений пока нет.</div>';
+  if (!list.length) {
+    $('ticketList').innerHTML = '<div class="empty">Обращений пока нет.</div>';
     return;
   }
 
-  $('ticketList').innerHTML = arr.map(t => `
-    <article class="ticket" data-id="${esc(t.id)}">
+  $('ticketList').innerHTML = list.map(t => `
+    <article class="ticket">
       <div class="ticket-top">
         <div>
           <span class="pill">${esc(t.kind)}</span>
           <h3>${esc(t.title)}</h3>
-          <p>
-            ${esc(t.code)} ·
-            ${new Date(t.created_at).toLocaleString('ru-RU')}
-          </p>
+          <p>${esc(t.code)} · ${new Date(t.created_at).toLocaleString('ru-RU')}</p>
         </div>
-
         <span class="pill">${esc(t.status)}</span>
       </div>
 
-      <p>
-        ${esc((t.description || '').slice(0, 180))}
-        ${(t.description || '').length > 180 ? '…' : ''}
-      </p>
+      <p>${esc((t.description || '').slice(0, 180))}${(t.description || '').length > 180 ? '…' : ''}</p>
 
-      ${t.photo_url
-        ? '<span class="pill">Есть фотография</span>'
-        : ''}
+      ${t.photo_url ? '<span class="pill">Есть фотография</span>' : ''}
+
+      <button class="btn open-ticket" type="button" data-open-ticket="${esc(t.id)}">
+        Открыть обращение
+      </button>
     </article>
   `).join('');
-
-  document.querySelectorAll('.ticket').forEach(el => {
-    el.addEventListener('click', () => {
-      openDetail(el.dataset.id);
-    });
-  });
 }
 
-async function openDetail(id) {
-  const t = tickets.find(x => String(x.id) === String(id));
+/* Обработчик кнопок остаётся рабочим и после обновления списка */
+$('ticketList').addEventListener('click', event => {
+  const button = event.target.closest('[data-open-ticket]');
+  if (!button) return;
+  openDetail(button.dataset.openTicket);
+});
 
+async function openDetail(id) {
+  const t = tickets.find(item => String(item.id) === String(id));
   if (!t) return;
 
-  const d = $('ticketDetail');
+  const detail = $('ticketDetail');
+  detail.classList.remove('hidden');
 
-  d.classList.remove('hidden');
-
-  d.innerHTML = `
+  detail.innerHTML = `
     <h2>${esc(t.title)}</h2>
 
     <div class="detail-grid">
-      <div class="detail-box">
-        <small>Код</small>
-        ${esc(t.code)}
-      </div>
-
-      <div class="detail-box">
-        <small>Тип / категория</small>
-        ${esc(t.kind)}
-        ${t.category ? ' · ' + esc(t.category) : ''}
-      </div>
-
-      <div class="detail-box">
-        <small>Автор</small>
-        ${t.is_anonymous ? 'Анонимно' : 'Не анонимно'}
-      </div>
-
-      <div class="detail-box">
-        <small>Контакт</small>
-        ${esc(t.contact || 'Не указан')}
-      </div>
-
-      <div class="detail-box">
-        <small>Дата</small>
-        ${new Date(t.created_at).toLocaleString('ru-RU')}
-      </div>
-
-      <div class="detail-box">
-        <small>Текущий статус</small>
-        ${esc(t.status)}
-      </div>
+      <div class="detail-box"><small>Код</small>${esc(t.code)}</div>
+      <div class="detail-box"><small>Тип / категория</small>${esc(t.kind)}${t.category ? ' · ' + esc(t.category) : ''}</div>
+      <div class="detail-box"><small>Автор</small>${t.is_anonymous ? 'Анонимно' : 'Не анонимно'}</div>
+      <div class="detail-box"><small>Контакт</small>${t.is_anonymous ? 'Не показывается' : esc(t.contact || 'Не указан')}</div>
+      <div class="detail-box"><small>Дата</small>${new Date(t.created_at).toLocaleString('ru-RU')}</div>
+      <div class="detail-box"><small>Текущий статус</small>${esc(t.status)}</div>
     </div>
 
+    <h3>Текст обращения</h3>
     <p style="white-space:pre-wrap">${esc(t.description)}</p>
 
     <div id="photoContainer"></div>
@@ -342,33 +381,26 @@ async function openDetail(id) {
     <div class="detail-actions">
       <div class="field">
         <label for="newStatus">Статус</label>
-
         <select id="newStatus">
-          ${['Новое', 'В работе', 'Решено', 'Отклонено']
-            .map(s => `
-              <option ${t.status === s ? 'selected' : ''}>
-                ${s}
-              </option>
-            `).join('')}
+          ${['Новое', 'В работе', 'Решено', 'Отклонено'].map(s =>
+            `<option value="${s}" ${t.status === s ? 'selected' : ''}>${s}</option>`
+          ).join('')}
         </select>
       </div>
 
       <div class="field">
         <label for="reply">Публичный ответ студенту</label>
-
-        <textarea
-          id="reply"
-          placeholder="Напиши ответ, который увидит студент..."
-        >${esc(t.public_reply || '')}</textarea>
+        <textarea id="reply" placeholder="Напиши ответ, который увидит студент...">${esc(t.public_reply || '')}</textarea>
       </div>
     </div>
 
-    <button class="btn" id="saveTicket" style="margin-top:14px">
-      Сохранить изменения
-    </button>
-
+    <button class="btn" id="saveTicket" type="button">Сохранить изменения</button>
     <div class="notice" id="saveNotice"></div>
   `;
+
+  detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  $('saveTicket').onclick = () => saveTicket(t.id);
 
   if (t.photo_url) {
     const container = $('photoContainer');
@@ -383,17 +415,16 @@ async function openDetail(id) {
     if (error || !data?.signedUrl) {
       const message = document.createElement('p');
       message.className = 'photo-error';
-      message.textContent =
-        'Не удалось открыть фотографию. Проверь права доступа к хранилищу.';
+      message.textContent = 'Не удалось открыть фотографию: ' + (error?.message || 'ссылка недоступна');
       container.append(message);
     } else {
-      const label = document.createElement('h3');
-      label.textContent = 'Фотография к обращению';
+      const heading = document.createElement('h3');
+      heading.textContent = 'Фотография к обращению';
 
-      const image = document.createElement('img');
-      image.className = 'ticket-photo';
-      image.src = data.signedUrl;
-      image.alt = 'Фотография к обращению';
+      const img = document.createElement('img');
+      img.className = 'ticket-photo';
+      img.src = data.signedUrl;
+      img.alt = 'Фотография к обращению';
 
       const link = document.createElement('a');
       link.className = 'photo-link';
@@ -402,17 +433,14 @@ async function openDetail(id) {
       link.rel = 'noopener noreferrer';
       link.textContent = 'Открыть фотографию отдельно';
 
-      container.append(label, image, link);
+      container.append(heading, img, link);
     }
   }
-
-  $('saveTicket').onclick = () => saveTicket(t.id);
 }
 
 async function saveTicket(id) {
-  const b = $('saveTicket');
-
-  b.disabled = true;
+  const button = $('saveTicket');
+  button.disabled = true;
 
   const { error } = await db
     .from('tickets')
@@ -424,19 +452,14 @@ async function saveTicket(id) {
     .eq('id', id);
 
   if (error) {
-    note(
-      'saveNotice',
-      'Не удалось сохранить: ' + error.message,
-      true
-    );
-  } else {
-    note('saveNotice', 'Изменения сохранены.');
-
-    await loadTickets();
-    await openDetail(id);
+    note('saveNotice', 'Не удалось сохранить: ' + error.message, true);
+    button.disabled = false;
+    return;
   }
 
-  b.disabled = false;
+  note('saveNotice', 'Изменения сохранены.');
+  await loadTickets();
+  await openDetail(id);
 }
 
 $('statusFilter').onchange = renderList;
@@ -444,6 +467,5 @@ $('refreshBtn').onclick = loadTickets;
 
 checkSession();
 </script>
-
 </body>
 </html>
