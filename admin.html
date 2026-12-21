@@ -59,8 +59,11 @@
 .login h1{margin-top:25px}
 .login .field{margin:18px 0}
 .login input{width:100%;box-sizing:border-box}
+.hidden{display:none!important}
+button:disabled{opacity:.55;cursor:wait}
 
-/* Только запрошенные изменения цветов */
+/* Только цвет полей входа и списка статусов.
+   Размеры и высота элементов не изменяются. */
 #loginPanel input,
 #statusFilter,
 #newStatus{
@@ -83,16 +86,6 @@
   border-color:#69e5d4 !important;
   box-shadow:0 0 0 3px rgba(53,184,168,.12);
 }
-
-.login .brand .logo{
-  min-width:116px;
-  min-height:43px;
-  font-size:14px;
-  letter-spacing:0;
-}
-
-.hidden{display:none!important}
-button:disabled{opacity:.55;cursor:wait}
 
 @media(max-width:850px){.admin-grid{grid-template-columns:1fr}.sidebar{position:static}}
 @media(max-width:600px){
