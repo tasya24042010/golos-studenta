@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d10">
-<meta name="description" content="Голос студента — платформа обратной связи ИТ.Москва.">
-<title>Голос студента — ИТ.Москва</title>
-<link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d10">
+  <meta name="description" content="Голос студента — платформа обратной связи ИТ.Москва.">
+  <title>Голос студента — ИТ.Москва</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
 </head>
 <body>
 
@@ -26,7 +26,10 @@
       <a href="account.html">Личный кабинет</a>
     </nav>
 
-    <a class="nav-cta" href="account.html">Личный кабинет</a>
+    <div class="nav-actions">
+      <a class="nav-account" href="account.html">Личный кабинет</a>
+      <a class="nav-cta" href="#contact">Написать нам</a>
+    </div>
   </div>
 </header>
 
@@ -43,10 +46,7 @@
         ПЛАТФОРМА ОБРАТНОЙ СВЯЗИ
       </span>
 
-      <h1>
-        Твой голос.<br>
-        <span>Твои изменения.</span>
-      </h1>
+      <h1>Твой голос.<br><span>Твои изменения.</span></h1>
 
       <p class="lead">
         Место, где мнение каждого студента имеет значение.
@@ -71,9 +71,12 @@
         <span class="live-indicator">СЕРВИС ОБРАТНОЙ СВЯЗИ</span>
       </div>
 
-      <div class="hero-symbol">
-        <span class="symbol-horizontal"></span>
-        <span class="symbol-vertical"></span>
+      <div class="hero-cat-wrap">
+        <img
+          src="hero-cat.png"
+          alt="Рыжий кот в VR-очках"
+          class="hero-cat"
+        >
       </div>
 
       <h2>Тебя услышат</h2>
@@ -130,6 +133,13 @@
         <p>Скажи спасибо тем, кто этого заслуживает.</p>
         <span class="card-line"></span>
       </article>
+
+      <article class="type-card">
+        <div class="type-icon">05</div>
+        <h3>Жалоба</h3>
+        <p>Сообщи о нарушениях или о том, что тебя не устраивает.</p>
+        <span class="card-line"></span>
+      </article>
     </div>
   </div>
 </section>
@@ -146,28 +156,19 @@
       <article class="process-card">
         <span class="process-number">01</span>
         <h3>Создай обращение</h3>
-        <p>
-          Выбери тип обращения и расскажи о своей проблеме,
-          вопросе или идее.
-        </p>
+        <p>Выбери тип обращения и расскажи о своей проблеме, вопросе или идее.</p>
       </article>
 
       <article class="process-card">
         <span class="process-number">02</span>
         <h3>Сохрани код</h3>
-        <p>
-          После отправки появится уникальный код.
-          Он понадобится для проверки обращения.
-        </p>
+        <p>После отправки появится уникальный код. Он понадобится для проверки обращения.</p>
       </article>
 
       <article class="process-card">
         <span class="process-number">03</span>
         <h3>Получи ответ</h3>
-        <p>
-          Проверяй статус обращения и читай опубликованный
-          ответ команды.
-        </p>
+        <p>Проверяй статус обращения и читай опубликованный ответ команды.</p>
       </article>
     </div>
   </div>
@@ -178,9 +179,7 @@
     <div class="section-head">
       <span class="eyebrow">МЫ НА СВЯЗИ</span>
       <h2>Отправить обращение</h2>
-      <p class="sub">
-        Заполни форму. Ты можешь отправить обращение анонимно.
-      </p>
+      <p class="sub">Заполни форму. Ты можешь отправить обращение анонимно.</p>
     </div>
 
     <form class="panel" id="ticketForm">
@@ -193,7 +192,6 @@
       </div>
 
       <div class="form-grid">
-
         <div class="field">
           <label for="kind">Тип обращения *</label>
           <select id="kind" required>
@@ -228,12 +226,11 @@
             <span>Отправить анонимно</span>
           </label>
           <span class="hint">
-            При анонимной отправке контактные данные не передаются
-            вместе с обращением.
+            При анонимной отправке контактные данные не передаются вместе с обращением.
           </span>
         </div>
 
-        <div class="field full" id="contactField">
+        <div class="field full hidden" id="contactField">
           <label for="contact">Контакт для ответа (необязательно)</label>
           <input id="contact" maxlength="200" placeholder="Почта, Telegram или другой способ связи">
         </div>
@@ -247,7 +244,6 @@
           </div>
           <div class="notice" id="sendNotice"></div>
         </div>
-
       </div>
     </form>
   </div>
@@ -308,6 +304,22 @@
   </div>
 </section>
 
+<section class="section contact-section" id="contact">
+  <div class="wrap">
+    <div class="contact-panel">
+      <span class="eyebrow">НАПИСАТЬ НАМ</span>
+      <h2>Свяжитесь с нами</h2>
+      <p>
+        Если у тебя есть вопросы или предложения,
+        напиши нам на почту:
+      </p>
+      <a class="contact-email" href="mailto:pishchulinataisa@mail.ru">
+        ✉ pishchulinataisa@mail.ru
+      </a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -326,7 +338,7 @@ const clientReady =
   window.supabase &&
   window.SUPABASE_URL &&
   window.SUPABASE_ANON_KEY &&
-  !window.SUPABASE_ANON_KEY.startsWith("ВСТАВЬТЕ");
+  !window.SUPABASE_ANON_KEY.startsWith('ВСТАВЬТЕ');
 
 const db = clientReady
   ? window.supabase.createClient(
@@ -345,13 +357,12 @@ function show(id, msg, error = false) {
 }
 
 function makeCode() {
-  const a = new Uint8Array(5);
-  crypto.getRandomValues(a);
-
-  return 'GS-' +
-    Array.from(a, x => x.toString(16).padStart(2, '0'))
-      .join('')
-      .toUpperCase();
+  const bytes = new Uint8Array(5);
+  crypto.getRandomValues(bytes);
+  return 'GS-' + Array.from(
+    bytes,
+    byte => byte.toString(16).padStart(2, '0')
+  ).join('').toUpperCase();
 }
 
 $('anonymous').addEventListener('change', () => {
@@ -361,15 +372,11 @@ $('anonymous').addEventListener('change', () => {
   );
 });
 
-$('ticketForm').addEventListener('submit', async e => {
-  e.preventDefault();
+$('ticketForm').addEventListener('submit', async event => {
+  event.preventDefault();
 
   if (!db) {
-    show(
-      'sendNotice',
-      'Не удалось подключиться к сервису. Проверь настройки Supabase.',
-      true
-    );
+    show('sendNotice', 'Не удалось подключиться к сервису. Проверь настройки Supabase.', true);
     return;
   }
 
@@ -397,14 +404,11 @@ $('ticketForm').addEventListener('submit', async e => {
       title: $('title').value.trim(),
       description: $('description').value.trim(),
       is_anonymous: anonymous,
-      contact: anonymous
-        ? null
-        : ($('contact').value.trim() || null),
+      contact: anonymous ? null : ($('contact').value.trim() || null),
       user_id: currentUser ? currentUser.id : null
     };
 
     const { error } = await db.from('tickets').insert(row);
-
     if (error) throw error;
 
     show(
@@ -417,11 +421,11 @@ $('ticketForm').addEventListener('submit', async e => {
     $('anonymous').checked = true;
     $('contactField').classList.add('hidden');
 
-  } catch (err) {
+  } catch (error) {
     show(
       'sendNotice',
       'Не удалось отправить обращение. ' +
-      (err.message || 'Проверь подключение и политики доступа Supabase.'),
+      (error.message || 'Проверь подключение и политики доступа Supabase.'),
       true
     );
   } finally {
@@ -432,11 +436,7 @@ $('ticketForm').addEventListener('submit', async e => {
 
 $('lookupBtn').addEventListener('click', async () => {
   if (!db) {
-    show(
-      'lookupNotice',
-      'Не удалось подключиться к сервису. Проверь настройки Supabase.',
-      true
-    );
+    show('lookupNotice', 'Не удалось подключиться к сервису. Проверь настройки Supabase.', true);
     return;
   }
 
@@ -462,11 +462,7 @@ $('lookupBtn').addEventListener('click', async () => {
     const item = Array.isArray(data) ? data[0] : data;
 
     if (!item) {
-      show(
-        'lookupNotice',
-        'Обращение с таким кодом не найдено. Проверь код и попробуй ещё раз.',
-        true
-      );
+      show('lookupNotice', 'Обращение с таким кодом не найдено. Проверь код и попробуй ещё раз.', true);
       return;
     }
 
@@ -478,10 +474,10 @@ $('lookupBtn').addEventListener('click', async () => {
         : '\nОтвет команды пока не опубликован.')
     );
 
-  } catch (err) {
+  } catch (error) {
     show(
       'lookupNotice',
-      'Проверка пока недоступна. ' + (err.message || ''),
+      'Проверка пока недоступна. ' + (error.message || ''),
       true
     );
   } finally {
