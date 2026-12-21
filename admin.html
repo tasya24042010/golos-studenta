@@ -77,20 +77,6 @@
   font-weight: bold;
 }
 
-/* Новая кнопка — оформление в стиле исходного дизайна */
-#ticketList .ticket .delete-ticket {
-  display: block !important;
-  width: 100% !important;
-  margin-top: 10px !important;
-  padding: 14px !important;
-  border: 2px solid #d78383 !important;
-  border-radius: 10px !important;
-  background: transparent !important;
-  color: #ffaaaa !important;
-  cursor: pointer !important;
-  font-weight: bold;
-}
-
 /* Открытое обращение */
 .detail {
   margin-top: 22px;
@@ -297,7 +283,6 @@ const $ = id => document.getElementById(id);
 
 let current = null;
 let tickets = [];
-let hiddenTicketIds = new Set();
 
 function note(id, msg, err = false) {
   const el = $(id);
@@ -380,15 +365,11 @@ $('loginForm').addEventListener('submit', async e => {
 $('logoutBtn').onclick = async () => {
   await db.auth.signOut();
   current = null;
-  tickets = [];
-  hiddenTicketIds.clear();
   $('dashboard').classList.add('hidden');
   $('loginPanel').classList.remove('hidden');
 };
 
 async function loadTickets() {
-  if (!current) return;
-
   $('ticketList').innerHTML = '<div class="empty">Загрузка обращений...</div>';
   $('ticketDetail').classList.add('hidden');
 
@@ -402,26 +383,7 @@ async function loadTickets() {
     return;
   }
 
-  /* Загружаем обращения, скрытые только текущим администратором */
-  const { data: hiddenRows, error: hiddenError } = await db
-    .from('ticket_hidden')
-    .select('ticket_id')
-    .eq('user_id', current.user.id);
-
-  if (hiddenError) {
-    $('ticketList').textContent =
-      'Не удалось загрузить настройки истории: ' + hiddenError.message;
-    return;
-  }
-
-  hiddenTicketIds = new Set(
-    (hiddenRows || []).map(row => String(row.ticket_id))
-  );
-
-  tickets = (data || []).filter(
-    t => !hiddenTicketIds.has(String(t.id))
-  );
-
+  tickets = data || [];
   renderList();
 }
 
@@ -452,59 +414,15 @@ function renderList() {
       <button class="btn open-ticket" type="button" data-open-ticket="${esc(t.id)}">
         Открыть обращение
       </button>
-
-      <button class="delete-ticket" type="button" data-hide-ticket="${esc(t.id)}">
-        Удалить из моей истории
-      </button>
     </article>
   `).join('');
 }
 
-/* Обработка нажатий на кнопки */
 $('ticketList').addEventListener('click', event => {
-  const deleteButton = event.target.closest('[data-hide-ticket]');
-
-  if (deleteButton) {
-    hideTicket(deleteButton.dataset.hideTicket, deleteButton);
-    return;
-  }
-
   const button = event.target.closest('[data-open-ticket]');
-
   if (!button) return;
-
   openDetail(button.dataset.openTicket);
 });
-
-/* Удаление только из личной истории администратора */
-async function hideTicket(ticketId, button) {
-  if (!current) return;
-
-  const confirmed = confirm(
-    'Убрать это обращение только из твоей истории? Само обращение останется в общей базе.'
-  );
-
-  if (!confirmed) return;
-
-  button.disabled = true;
-  button.textContent = 'Удаляем...';
-
-  const { error } = await db
-    .from('ticket_hidden')
-    .insert({
-      user_id: current.user.id,
-      ticket_id: ticketId
-    });
-
-  if (error) {
-    alert('Не удалось убрать обращение: ' + error.message);
-    button.disabled = false;
-    button.textContent = 'Удалить из моей истории';
-    return;
-  }
-
-  await loadTickets();
-}
 
 async function openDetail(id) {
   const t = tickets.find(item => String(item.id) === String(id));
