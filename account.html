@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Личный кабинет — Голос студента</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<style>
+.account-page {
+  min-height: 100vh;
+  padding: 32px 18px 60px;
+  color: var(--text, #edf7f6);
+  background: var(--bg, #080d10);
+}
+.account-wrap {
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+.account-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.account-top a {
+  color: var(--accent, #25c9b5);
+  text-decoration: none;
+}
+.account-card {
+  background: var(--surface, #10191d);
+  border: 1px solid var(--border, rgba(157,202,198,.14));
+  border-radius: 20px;
+  padding: 26px;
+  margin-bottom: 20px;
+}
+.account-card h1,
+.account-card h2 {
+  margin-top: 0;
+}
+.account-muted {
+  color: var(--muted, #91a5a6);
+  line-height: 1.6;
+}
+.account-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+.account-tabs button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--border, rgba(157,202,198,.14));
+  border-radius: 12px;
+  background: var(--surface-2, #142126);
+  color: var(--text, #edf7f6);
+  cursor: pointer;
+}
+.account-tabs button.active {
+  border-color: var(--accent, #25c9b5);
+  color: var(--accent, #25c9b5);
+}
+.account-field {
+  margin-bottom: 16px;
+}
+.account-field label {
+  display: block;
+  margin-bottom: 8px;
+}
+.account-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(157,202,198,.14));
+  background: var(--surface-2, #142126);
+  color: var(--text, #edf7f6);
+  font: inherit;
+}
+.account-button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent, #25c9b5);
+  color: #061311;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.account-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+.account-message {
+  display: none;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface-2, #142126);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.account-ticket {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border, rgba(157,202,198,.14));
+}
+.account-ticket:last-child {
+  border-bottom: 0;
+}
+.account-ticket h3 {
+  margin: 10px 0;
+}
+.account-ticket p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.account-tag {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--surface-3, #1b2b30);
+  color: var(--accent-light, #69e5d4);
+  font-size: 12px;
+}
+.account-reply {
+  margin-top: 12px;
+  padding: 14px;
+  border-left: 3px solid var(--accent, #25c9b5);
+  background: var(--surface-2, #142126);
+  border-radius: 8px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.account-hidden {
+  display: none !important;
+}
+@media (max-width: 520px) {
+  .account-card {
+    padding: 20px;
+  }
+  .account-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="account-page">
+<div class="account-wrap">
+
+<header class="account-top">
+  <div class="brand">
+    <div class="logo">Г</div>
+    <span>Голос студента</span>
+  </div>
+  <a href="index.html">На главную</a>
+</header>
+
+<section class="account-card" id="authPanel">
+  <h1>Личный кабинет</h1>
+  <p class="account-muted">
+    Войди или зарегистрируйся, чтобы следить за своими обращениями
+    и ответами команды.
+  </p>
+
+  <div class="account-tabs">
+    <button type="button" id="loginTab" class="active">Войти</button>
+    <button type="button" id="registerTab">Регистрация</button>
+  </div>
+
+  <form id="authForm">
+    <div class="account-field">
+      <label for="email">Электронная почта</label>
+      <input
+        id="email"
+        type="email"
+        autocomplete="email"
+        placeholder="name@example.com"
+        required
+      >
+    </div>
+
+    <div class="account-field">
+      <label for="password">Пароль</label>
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        minlength="6"
+        placeholder="Не менее 6 символов"
+        required
+      >
+    </div>
+
+    <button class="account-button" id="authButton" type="submit">
+      Войти
+    </button>
+
+    <div class="account-message" id="authMessage"></div>
+  </form>
+</section>
+
+<section class="account-hidden" id="cabinetPanel">
+  <div class="account-card">
+    <h1>Мои обращения</h1>
+    <p class="account-muted" id="userEmail"></p>
+
+    <button class="account-button" id="logoutButton" type="button">
+      Выйти из аккаунта
+    </button>
+  </div>
+
+  <div class="account-card">
+    <h2>История обращений</h2>
+    <p class="account-muted">
+      Здесь отображаются обращения, отправленные после входа
+      в аккаунт. Анонимные обращения тоже сохраняются в кабинете.
+    </p>
+
+    <div id="ticketList">
+      <p class="account-muted">Загрузка обращений...</p>
+    </div>
+
+    <button
+      class="account-button"
+      id="refreshButton"
+      type="button"
+      style="margin-top:16px"
+    >
+      Обновить список
+    </button>
+  </div>
+</section>
+
+</div>
+</main>
+
+<script>
+const db = window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY
+  ? window.supabase.createClient(
+      window.SUPABASE_URL,
+      window.SUPABASE_ANON_KEY
+    )
+  : null;
+
+const $ = id => document.getElementById(id);
+
+let mode = 'login';
+let currentUser = null;
+
+function showMessage(id, message) {
+  const element = $(id);
+  element.textContent = message;
+  element.style.display = 'block';
+}
+
+function setMode(nextMode) {
+  mode = nextMode;
+
+  $('loginTab').classList.toggle('active', mode === 'login');
+  $('registerTab').classList.toggle('active', mode === 'register');
+
+  $('authButton').textContent =
+    mode === 'login' ? 'Войти' : 'Зарегистрироваться';
+
+  $('password').autocomplete =
+    mode === 'login' ? 'current-password' : 'new-password';
+
+  $('authMessage').style.display = 'none';
+}
+
+$('loginTab').addEventListener('click', () => setMode('login'));
+$('registerTab').addEventListener('click', () => setMode('register'));
+
+async function showCabinet(user) {
+  currentUser = user;
+
+  $('authPanel').classList.add('account-hidden');
+  $('cabinetPanel').classList.remove('account-hidden');
+
+  $('userEmail').textContent = user.email || '';
+
+  await loadTickets();
+}
+
+async function loadTickets() {
+  $('ticketList').innerHTML =
+    '<p class="account-muted">Загрузка обращений...</p>';
+
+  const { data, error } = await db
+    .from('tickets')
+    .select('code,kind,title,status,public_reply,is_anonymous,created_at')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    $('ticketList').textContent =
+      'Не удалось загрузить обращения: ' + error.message;
+    return;
+  }
+
+  const tickets = data || [];
+
+  if (!tickets.length) {
+    $('ticketList').innerHTML = `
+      <p class="account-muted">
+        Пока нет обращений, связанных с этим аккаунтом.
+        Отправь обращение с главной страницы после входа в аккаунт.
+      </p>
+    `;
+    return;
+  }
+
+  $('ticketList').replaceChildren();
+
+  tickets.forEach(ticket => {
+    const article = document.createElement('article');
+    article.className = 'account-ticket';
+
+    const tag = document.createElement('span');
+    tag.className = 'account-tag';
+    tag.textContent = ticket.status || 'Новое';
+
+    const title = document.createElement('h3');
+    title.textContent = ticket.title || 'Без названия';
+
+    const info = document.createElement('p');
+    info.className = 'account-muted';
+    info.textContent =
+      (ticket.kind || '') +
+      ' · ' +
+      (ticket.code || '') +
+      ' · ' +
+      new Date(ticket.created_at).toLocaleString('ru-RU');
+
+    const anonymity = document.createElement('p');
+    anonymity.className = 'account-muted';
+    anonymity.textContent = ticket.is_anonymous
+      ? 'Отправлено анонимно'
+      : 'Отправлено не анонимно';
+
+    article.append(tag, title, info, anonymity);
+
+    if (ticket.public_reply) {
+      const reply = document.createElement('div');
+      reply.className = 'account-reply';
+
+      const replyTitle = document.createElement('strong');
+      replyTitle.textContent = 'Ответ команды';
+
+      const replyText = document.createElement('p');
+      replyText.textContent = ticket.public_reply;
+
+      reply.append(replyTitle, replyText);
+      article.append(reply);
+    }
+
+    $('ticketList').append(article);
+  });
+}
+
+$('authForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!db) {
+    showMessage(
+      'authMessage',
+      'Не удалось подключиться к Supabase. Проверь config.js.'
+    );
+    return;
+  }
+
+  const button = $('authButton');
+  button.disabled = true;
+
+  const email = $('email').value.trim();
+  const password = $('password').value;
+
+  try {
+    if (mode === 'register') {
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo:
+            window.location.origin + window.location.pathname
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        await showCabinet(data.session.user);
+      } else {
+        showMessage(
+          'authMessage',
+          'Регистрация почти завершена! Проверь почту и подтверди адрес, затем войди в аккаунт.'
+        );
+      }
+    } else {
+      const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      await showCabinet(data.user);
+    }
+  } catch (error) {
+    showMessage('authMessage', 'Ошибка: ' + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$('logoutButton').addEventListener('click', async () => {
+  await db.auth.signOut();
+
+  currentUser = null;
+
+  $('cabinetPanel').classList.add('account-hidden');
+  $('authPanel').classList.remove('account-hidden');
+
+  $('password').value = '';
+  $('authMessage').style.display = 'none';
+});
+
+$('refreshButton').addEventListener('click', loadTickets);
+
+async function init() {
+  if (!db) {
+    showMessage(
+      'authMessage',
+      'Не удалось подключиться к Supabase. Проверь настройки config.js.'
+    );
+    return;
+  }
+
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    showMessage('authMessage', error.message);
+    return;
+  }
+
+  if (data.session) {
+    await showCabinet(data.session.user);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
