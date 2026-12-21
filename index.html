@@ -13,18 +13,6 @@
 <body>
 
 <header class="topbar">
-  <div class="field full">
-  <label for="ticketPhoto">Фотография к обращению</label>
-  <input
-    type="file"
-    id="ticketPhoto"
-    accept="image/jpeg,image/png,image/webp"
-  >
-  <span class="hint">
-    Можно прикрепить JPG, PNG или WebP размером до 5 МБ.
-    Загрузка фотографий доступна после входа в личный кабинет.
-  </span>
-</div>
   <div class="wrap nav">
     <a class="brand" href="#" aria-label="ИТ.Москва — главная">
       <span class="logo logo-word">ИТ.Москва</span>
@@ -232,6 +220,19 @@
           <span class="hint">Постарайся описать ситуацию подробно и понятно.</span>
         </div>
 
+        <div class="field full">
+          <label for="ticketPhoto">Фотография к обращению</label>
+          <input
+            type="file"
+            id="ticketPhoto"
+            accept="image/jpeg,image/png,image/webp"
+          >
+          <span class="hint">
+            JPG, PNG или WebP размером до 5 МБ.
+            Прикрепление фотографий доступно после входа в личный кабинет.
+          </span>
+        </div>
+
         <div class="field full privacy-field">
           <label class="checkline">
             <input type="checkbox" id="anonymous" checked>
@@ -388,7 +389,11 @@ $('ticketForm').addEventListener('submit', async event => {
   event.preventDefault();
 
   if (!db) {
-    show('sendNotice', 'Не удалось подключиться к сервису. Проверь настройки Supabase.', true);
+    show(
+      'sendNotice',
+      'Не удалось подключиться к сервису. Проверь настройки Supabase.',
+      true
+    );
     return;
   }
 
@@ -396,9 +401,12 @@ $('ticketForm').addEventListener('submit', async event => {
   btn.disabled = true;
   btn.textContent = 'Отправляем...';
 
+  let uploadedPhotoPath = null;
+
   try {
     const code = makeCode();
     const anonymous = $('anonymous').checked;
+    const photo = $('ticketPhoto').files[0];
 
     const { data: sessionData, error: sessionError } =
       await db.auth.getSession();
@@ -409,6 +417,55 @@ $('ticketForm').addEventListener('submit', async event => {
       ? sessionData.session.user
       : null;
 
+    // Проверяем фотографию до загрузки.
+    if (photo) {
+      if (!currentUser) {
+        throw new Error(
+          'Чтобы прикрепить фотографию, войди в личный кабинет.'
+        );
+      }
+
+      const allowedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/webp'
+      ];
+
+      if (!allowedTypes.includes(photo.type)) {
+        throw new Error(
+          'Можно прикрепить только JPG, PNG или WebP.'
+        );
+      }
+
+      if (photo.size > 5 * 1024 * 1024) {
+        throw new Error(
+          'Фотография должна быть не больше 5 МБ.'
+        );
+      }
+    }
+
+    // Загружаем фотографию в приватное хранилище.
+    if (photo) {
+      const extension = photo.type === 'image/jpeg'
+        ? 'jpg'
+        : photo.type.split('/')[1];
+
+      const photoPath =
+        currentUser.id + '/' +
+        code + '-' + Date.now() + '.' + extension;
+
+      const { error: uploadError } = await db.storage
+        .from('ticket-photos')
+        .upload(photoPath, photo, {
+          contentType: photo.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      uploadedPhotoPath = photoPath;
+    }
+
     const row = {
       code,
       kind: $('kind').value,
@@ -416,12 +473,18 @@ $('ticketForm').addEventListener('submit', async event => {
       title: $('title').value.trim(),
       description: $('description').value.trim(),
       is_anonymous: anonymous,
-      contact: anonymous ? null : ($('contact').value.trim() || null),
-      user_id: currentUser ? currentUser.id : null
+      contact: anonymous
+        ? null
+        : ($('contact').value.trim() || null),
+      user_id: currentUser ? currentUser.id : null,
+      photo_url: uploadedPhotoPath
     };
 
-    const { error } = await db.from('tickets').insert(row);
-    if (error) throw error;
+    const { error: insertError } = await db
+      .from('tickets')
+      .insert(row);
+
+    if (insertError) throw insertError;
 
     show(
       'sendNotice',
@@ -434,12 +497,21 @@ $('ticketForm').addEventListener('submit', async event => {
     $('contactField').classList.add('hidden');
 
   } catch (error) {
+    // Если фотография загрузилась, но обращение не сохранилось,
+    // удаляем оставшийся файл.
+    if (uploadedPhotoPath && db) {
+      await db.storage
+        .from('ticket-photos')
+        .remove([uploadedPhotoPath]);
+    }
+
     show(
       'sendNotice',
       'Не удалось отправить обращение. ' +
       (error.message || 'Проверь подключение и политики доступа Supabase.'),
       true
     );
+
   } finally {
     btn.disabled = false;
     btn.innerHTML = 'Отправить обращение <span>→</span>';
@@ -448,7 +520,11 @@ $('ticketForm').addEventListener('submit', async event => {
 
 $('lookupBtn').addEventListener('click', async () => {
   if (!db) {
-    show('lookupNotice', 'Не удалось подключиться к сервису. Проверь настройки Supabase.', true);
+    show(
+      'lookupNotice',
+      'Не удалось подключиться к сервису. Проверь настройки Supabase.',
+      true
+    );
     return;
   }
 
@@ -474,7 +550,11 @@ $('lookupBtn').addEventListener('click', async () => {
     const item = Array.isArray(data) ? data[0] : data;
 
     if (!item) {
-      show('lookupNotice', 'Обращение с таким кодом не найдено. Проверь код и попробуй ещё раз.', true);
+      show(
+        'lookupNotice',
+        'Обращение с таким кодом не найдено. Проверь код и попробуй ещё раз.',
+        true
+      );
       return;
     }
 
@@ -492,6 +572,7 @@ $('lookupBtn').addEventListener('click', async () => {
       'Проверка пока недоступна. ' + (error.message || ''),
       true
     );
+
   } finally {
     btn.disabled = false;
     btn.textContent = 'Проверить';
