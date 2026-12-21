@@ -10,154 +10,76 @@
 
 <style>
 .account-page {
-  min-height: 100vh;
-  padding: 32px 18px 60px;
-  color: var(--text, #edf7f6);
-  background: var(--bg, #080d10);
+  min-height:100vh;padding:32px 18px 60px;
+  color:var(--text,#edf7f6);background:var(--bg,#080d10);
 }
-.account-wrap {
-  width: min(760px, 100%);
-  margin: 0 auto;
-}
+.account-wrap {width:min(760px,100%);margin:0 auto}
 .account-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 36px;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:16px;margin-bottom:36px;
 }
-.account-top a {
-  color: var(--accent, #25c9b5);
-  text-decoration: none;
-}
+.account-top a {color:var(--accent,#25c9b5);text-decoration:none}
 .account-card {
-  background: var(--surface, #10191d);
-  border: 1px solid var(--border, rgba(157,202,198,.14));
-  border-radius: 20px;
-  padding: 26px;
-  margin-bottom: 20px;
+  background:var(--surface,#10191d);
+  border:1px solid var(--border,rgba(157,202,198,.14));
+  border-radius:20px;padding:26px;margin-bottom:20px;
 }
-.account-card h1,
-.account-card h2 {
-  margin-top: 0;
-}
-.account-muted {
-  color: var(--muted, #91a5a6);
-  line-height: 1.6;
-}
-.account-tabs {
-  display: flex;
-  gap: 10px;
-  margin: 20px 0;
-}
+.account-card h1,.account-card h2 {margin-top:0}
+.account-muted {color:var(--muted,#91a5a6);line-height:1.6}
+.account-tabs {display:flex;gap:10px;margin:20px 0}
 .account-tabs button {
-  flex: 1;
-  padding: 12px;
-  border: 1px solid var(--border, rgba(157,202,198,.14));
-  border-radius: 12px;
-  background: var(--surface-2, #142126);
-  color: var(--text, #edf7f6);
-  cursor: pointer;
+  flex:1;padding:12px;border:1px solid var(--border,rgba(157,202,198,.14));
+  border-radius:12px;background:var(--surface-2,#142126);
+  color:var(--text,#edf7f6);cursor:pointer;
 }
-.account-tabs button.active {
-  border-color: var(--accent, #25c9b5);
-  color: var(--accent, #25c9b5);
-}
-.account-field {
-  margin-bottom: 16px;
-}
-.account-field label {
-  display: block;
-  margin-bottom: 8px;
-}
+.account-tabs button.active {border-color:var(--accent,#25c9b5);color:var(--accent,#25c9b5)}
+.account-field {margin-bottom:16px}
+.account-field label {display:block;margin-bottom:8px}
 .account-field input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border, rgba(157,202,198,.14));
-  background: var(--surface-2, #142126);
-  color: var(--text, #edf7f6);
-  font: inherit;
+  width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;
+  border:1px solid var(--border,rgba(157,202,198,.14));
+  background:var(--surface-2,#142126);color:var(--text,#edf7f6);font:inherit;
 }
 .account-button {
-  width: 100%;
-  padding: 14px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--accent, #25c9b5);
-  color: #061311;
-  font-weight: 700;
-  font-size: 15px;
-  cursor: pointer;
+  padding:14px;border:0;border-radius:12px;
+  background:var(--accent,#25c9b5);color:#061311;
+  font-weight:700;font-size:15px;cursor:pointer;
 }
-.account-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
+.account-button:disabled {opacity:.6;cursor:wait}
+.account-button.full {width:100%}
 .account-message {
-  display: none;
-  margin-top: 16px;
-  padding: 12px;
-  border-radius: 10px;
-  background: var(--surface-2, #142126);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+  display:none;margin-top:16px;padding:12px;border-radius:10px;
+  background:var(--surface-2,#142126);line-height:1.5;overflow-wrap:anywhere;
 }
-.account-ticket {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--border, rgba(157,202,198,.14));
-}
-.account-ticket:last-child {
-  border-bottom: 0;
-}
-.account-ticket h3 {
-  margin: 10px 0;
-}
-.account-ticket p {
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
+.account-ticket {padding:18px 0;border-bottom:1px solid var(--border,rgba(157,202,198,.14))}
+.account-ticket:last-child {border-bottom:0}
+.account-ticket h3 {margin:10px 0}
+.account-ticket p {line-height:1.6;overflow-wrap:anywhere}
 .account-tag {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: var(--surface-3, #1b2b30);
-  color: var(--accent-light, #69e5d4);
-  font-size: 12px;
+  display:inline-block;padding:5px 10px;border-radius:20px;
+  background:var(--surface-3,#1b2b30);color:var(--accent-light,#69e5d4);font-size:12px;
 }
 .account-reply {
-  margin-top: 12px;
-  padding: 14px;
-  border-left: 3px solid var(--accent, #25c9b5);
-  background: var(--surface-2, #142126);
-  border-radius: 8px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  margin-top:12px;padding:14px;border-left:3px solid var(--accent,#25c9b5);
+  background:var(--surface-2,#142126);border-radius:8px;line-height:1.6;
+  white-space:pre-wrap;overflow-wrap:anywhere;
 }
 .account-photo {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  max-height: 320px;
-  object-fit: contain;
-  margin-top: 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border, rgba(157,202,198,.14));
-  background: var(--surface-2, #142126);
+  display:block;width:100%;max-width:420px;max-height:320px;
+  object-fit:contain;margin-top:14px;border-radius:12px;
+  border:1px solid var(--border,rgba(157,202,198,.14));
+  background:var(--surface-2,#142126);
 }
-.account-hidden {
-  display: none !important;
+.account-delete {
+  margin-top:14px;padding:10px 14px;border:1px solid #d87878;
+  border-radius:10px;background:transparent;color:#ffaaaa;
+  cursor:pointer;font-weight:600;
 }
-@media (max-width: 520px) {
-  .account-card {
-    padding: 20px;
-  }
-  .account-top {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+.account-delete:disabled {opacity:.5;cursor:wait}
+.account-hidden {display:none!important}
+@media(max-width:520px) {
+  .account-card {padding:20px}
+  .account-top {align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
@@ -167,19 +89,13 @@
 <div class="account-wrap">
 
 <header class="account-top">
-  <div class="brand">
-    <div class="logo">Г</div>
-    <span>Голос студента</span>
-  </div>
+  <div class="brand"><div class="logo">Г</div><span>Голос студента</span></div>
   <a href="index.html">На главную</a>
 </header>
 
 <section class="account-card" id="authPanel">
   <h1>Личный кабинет</h1>
-  <p class="account-muted">
-    Войди или зарегистрируйся, чтобы следить за своими обращениями
-    и ответами команды.
-  </p>
+  <p class="account-muted">Войди или зарегистрируйся, чтобы следить за своими обращениями и ответами команды.</p>
 
   <div class="account-tabs">
     <button type="button" id="loginTab" class="active">Войти</button>
@@ -189,20 +105,13 @@
   <form id="authForm">
     <div class="account-field">
       <label for="email">Электронная почта</label>
-      <input id="email" type="email" autocomplete="email"
-        placeholder="name@example.com" required>
+      <input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
     </div>
-
     <div class="account-field">
       <label for="password">Пароль</label>
-      <input id="password" type="password"
-        autocomplete="current-password" minlength="6"
-        placeholder="Не менее 6 символов" required>
+      <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Не менее 6 символов" required>
     </div>
-
-    <button class="account-button" id="authButton" type="submit">
-      Войти
-    </button>
+    <button class="account-button full" id="authButton" type="submit">Войти</button>
     <div class="account-message" id="authMessage"></div>
   </form>
 </section>
@@ -211,26 +120,14 @@
   <div class="account-card">
     <h1>Мои обращения</h1>
     <p class="account-muted" id="userEmail"></p>
-    <button class="account-button" id="logoutButton" type="button">
-      Выйти из аккаунта
-    </button>
+    <button class="account-button full" id="logoutButton" type="button">Выйти из аккаунта</button>
   </div>
 
   <div class="account-card">
     <h2>История обращений</h2>
-    <p class="account-muted">
-      Здесь отображаются обращения, отправленные после входа
-      в аккаунт. Анонимные обращения тоже сохраняются в кабинете.
-    </p>
-
-    <div id="ticketList">
-      <p class="account-muted">Загрузка обращений...</p>
-    </div>
-
-    <button class="account-button" id="refreshButton"
-      type="button" style="margin-top:16px">
-      Обновить список
-    </button>
+    <p class="account-muted">Здесь отображаются обращения, отправленные после входа в аккаунт. Анонимные обращения тоже сохраняются в кабинете.</p>
+    <div id="ticketList"><p class="account-muted">Загрузка обращений...</p></div>
+    <button class="account-button full" id="refreshButton" type="button" style="margin-top:16px">Обновить список</button>
   </div>
 </section>
 
@@ -239,240 +136,222 @@
 
 <script>
 const db = window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY
-  ? window.supabase.createClient(
-      window.SUPABASE_URL,
-      window.SUPABASE_ANON_KEY
-    )
+  ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
   : null;
 
 const $ = id => document.getElementById(id);
-
 let mode = 'login';
 let currentUser = null;
 
-function showMessage(id, message) {
-  const element = $(id);
-  element.textContent = message;
-  element.style.display = 'block';
+function showMessage(id,message) {
+  const element=$(id);
+  element.textContent=message;
+  element.style.display='block';
 }
 
 function setMode(nextMode) {
-  mode = nextMode;
-
-  $('loginTab').classList.toggle('active', mode === 'login');
-  $('registerTab').classList.toggle('active', mode === 'register');
-
-  $('authButton').textContent =
-    mode === 'login' ? 'Войти' : 'Зарегистрироваться';
-
-  $('password').autocomplete =
-    mode === 'login' ? 'current-password' : 'new-password';
-
-  $('authMessage').style.display = 'none';
+  mode=nextMode;
+  $('loginTab').classList.toggle('active',mode==='login');
+  $('registerTab').classList.toggle('active',mode==='register');
+  $('authButton').textContent=mode==='login'?'Войти':'Зарегистрироваться';
+  $('password').autocomplete=mode==='login'?'current-password':'new-password';
+  $('authMessage').style.display='none';
 }
 
-$('loginTab').addEventListener('click', () => setMode('login'));
-$('registerTab').addEventListener('click', () => setMode('register'));
+$('loginTab').addEventListener('click',()=>setMode('login'));
+$('registerTab').addEventListener('click',()=>setMode('register'));
 
 async function showCabinet(user) {
-  currentUser = user;
-
+  currentUser=user;
   $('authPanel').classList.add('account-hidden');
   $('cabinetPanel').classList.remove('account-hidden');
-
-  $('userEmail').textContent = user.email || '';
-
+  $('userEmail').textContent=user.email||'';
   await loadTickets();
 }
 
 async function loadTickets() {
-  $('ticketList').innerHTML =
-    '<p class="account-muted">Загрузка обращений...</p>';
+  if (!currentUser) return;
 
-  const { data, error } = await db
+  $('ticketList').innerHTML='<p class="account-muted">Загрузка обращений...</p>';
+
+  const {data,error}=await db
     .from('tickets')
-    .select(
-      'code,kind,title,status,public_reply,is_anonymous,created_at,photo_url'
-    )
-    .order('created_at', { ascending: false });
+    .select('id,code,kind,title,status,public_reply,is_anonymous,created_at,photo_url')
+    .order('created_at',{ascending:false});
 
   if (error) {
-    $('ticketList').textContent =
-      'Не удалось загрузить обращения: ' + error.message;
+    $('ticketList').textContent='Не удалось загрузить обращения: '+error.message;
     return;
   }
 
-  const tickets = data || [];
+  const {data:hiddenRows,error:hiddenError}=await db
+    .from('ticket_hidden')
+    .select('ticket_id')
+    .eq('user_id',currentUser.id);
+
+  if (hiddenError) {
+    $('ticketList').textContent='Не удалось загрузить настройки истории: '+hiddenError.message;
+    return;
+  }
+
+  const hiddenIds=new Set((hiddenRows||[]).map(row=>String(row.ticket_id)));
+  const tickets=(data||[]).filter(ticket=>!hiddenIds.has(String(ticket.id)));
 
   if (!tickets.length) {
-    $('ticketList').innerHTML = `
-      <p class="account-muted">
-        Пока нет обращений, связанных с этим аккаунтом.
-        Отправь обращение с главной страницы после входа.
-      </p>
-    `;
+    $('ticketList').innerHTML='<p class="account-muted">В истории пока нет обращений. Скрытые тобой обращения здесь не отображаются.</p>';
     return;
   }
 
   $('ticketList').replaceChildren();
 
   for (const ticket of tickets) {
-    const article = document.createElement('article');
-    article.className = 'account-ticket';
+    const article=document.createElement('article');
+    article.className='account-ticket';
 
-    const tag = document.createElement('span');
-    tag.className = 'account-tag';
-    tag.textContent = ticket.status || 'Новое';
+    const tag=document.createElement('span');
+    tag.className='account-tag';
+    tag.textContent=ticket.status||'Новое';
 
-    const title = document.createElement('h3');
-    title.textContent = ticket.title || 'Без названия';
+    const title=document.createElement('h3');
+    title.textContent=ticket.title||'Без названия';
 
-    const info = document.createElement('p');
-    info.className = 'account-muted';
-    info.textContent =
-      (ticket.kind || '') + ' · ' +
-      (ticket.code || '') + ' · ' +
-      new Date(ticket.created_at).toLocaleString('ru-RU');
+    const info=document.createElement('p');
+    info.className='account-muted';
+    info.textContent=(ticket.kind||'')+' · '+(ticket.code||'')+' · '+new Date(ticket.created_at).toLocaleString('ru-RU');
 
-    const anonymity = document.createElement('p');
-    anonymity.className = 'account-muted';
-    anonymity.textContent = ticket.is_anonymous
-      ? 'Отправлено анонимно'
-      : 'Отправлено не анонимно';
+    const anonymity=document.createElement('p');
+    anonymity.className='account-muted';
+    anonymity.textContent=ticket.is_anonymous?'Отправлено анонимно':'Отправлено не анонимно';
 
-    article.append(tag, title, info, anonymity);
+    article.append(tag,title,info,anonymity);
 
     if (ticket.photo_url) {
-      const photoLabel = document.createElement('p');
-      photoLabel.className = 'account-muted';
-      photoLabel.textContent = 'Фотография к обращению';
+      const photoLabel=document.createElement('p');
+      photoLabel.className='account-muted';
+      photoLabel.textContent='Фотография к обращению';
 
-      const { data: signedData, error: photoError } = await db.storage
+      const {data:signedData,error:photoError}=await db.storage
         .from('ticket-photos')
-        .createSignedUrl(ticket.photo_url, 3600);
+        .createSignedUrl(ticket.photo_url,3600);
 
-      if (!photoError && signedData?.signedUrl) {
-        const image = document.createElement('img');
-        image.className = 'account-photo';
-        image.src = signedData.signedUrl;
-        image.alt = 'Фотография к обращению';
-        image.loading = 'lazy';
-        article.append(photoLabel, image);
+      if (!photoError&&signedData?.signedUrl) {
+        const image=document.createElement('img');
+        image.className='account-photo';
+        image.src=signedData.signedUrl;
+        image.alt='Фотография к обращению';
+        image.loading='lazy';
+        article.append(photoLabel,image);
       } else {
-        const unavailable = document.createElement('p');
-        unavailable.className = 'account-muted';
-        unavailable.textContent =
-          'Фотография пока недоступна для просмотра.';
-        article.append(photoLabel, unavailable);
+        const unavailable=document.createElement('p');
+        unavailable.className='account-muted';
+        unavailable.textContent='Фотография пока недоступна для просмотра.';
+        article.append(photoLabel,unavailable);
       }
     }
 
     if (ticket.public_reply) {
-      const reply = document.createElement('div');
-      reply.className = 'account-reply';
-
-      const replyTitle = document.createElement('strong');
-      replyTitle.textContent = 'Ответ команды';
-
-      const replyText = document.createElement('p');
-      replyText.textContent = ticket.public_reply;
-
-      reply.append(replyTitle, replyText);
+      const reply=document.createElement('div');
+      reply.className='account-reply';
+      const replyTitle=document.createElement('strong');
+      replyTitle.textContent='Ответ команды';
+      const replyText=document.createElement('p');
+      replyText.textContent=ticket.public_reply;
+      reply.append(replyTitle,replyText);
       article.append(reply);
     }
+
+    const deleteButton=document.createElement('button');
+    deleteButton.type='button';
+    deleteButton.className='account-delete';
+    deleteButton.textContent='Удалить из моей истории';
+    deleteButton.addEventListener('click',()=>hideTicket(ticket.id,deleteButton));
+    article.append(deleteButton);
 
     $('ticketList').append(article);
   }
 }
 
-$('authForm').addEventListener('submit', async event => {
+async function hideTicket(ticketId,button) {
+  if (!currentUser) return;
+  if (!confirm('Убрать это обращение только из твоей истории? Само обращение останется в общей базе.')) return;
+
+  button.disabled=true;
+  button.textContent='Удаляем...';
+
+  const {error}=await db.from('ticket_hidden').insert({
+    user_id:currentUser.id,
+    ticket_id:ticketId
+  });
+
+  if (error) {
+    alert('Не удалось убрать обращение: '+error.message);
+    button.disabled=false;
+    button.textContent='Удалить из моей истории';
+    return;
+  }
+
+  await loadTickets();
+}
+
+$('authForm').addEventListener('submit',async event=>{
   event.preventDefault();
 
   if (!db) {
-    showMessage(
-      'authMessage',
-      'Не удалось подключиться к Supabase. Проверь config.js.'
-    );
+    showMessage('authMessage','Не удалось подключиться к Supabase. Проверь config.js.');
     return;
   }
 
-  const button = $('authButton');
-  button.disabled = true;
-
-  const email = $('email').value.trim();
-  const password = $('password').value;
+  const button=$('authButton');
+  button.disabled=true;
+  const email=$('email').value.trim();
+  const password=$('password').value;
 
   try {
-    if (mode === 'register') {
-      const { data, error } = await db.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo:
-            window.location.origin + window.location.pathname
-        }
+    if (mode==='register') {
+      const {data,error}=await db.auth.signUp({
+        email,password,
+        options:{emailRedirectTo:window.location.origin+window.location.pathname}
       });
-
       if (error) throw error;
-
       if (data.session) {
         await showCabinet(data.session.user);
       } else {
-        showMessage(
-          'authMessage',
-          'Регистрация почти завершена! Проверь почту и подтверди адрес, затем войди в аккаунт.'
-        );
+        showMessage('authMessage','Регистрация почти завершена! Проверь почту и подтверди адрес, затем войди в аккаунт.');
       }
     } else {
-      const { data, error } = await db.auth.signInWithPassword({
-        email,
-        password
-      });
-
+      const {data,error}=await db.auth.signInWithPassword({email,password});
       if (error) throw error;
-
       await showCabinet(data.user);
     }
-  } catch (error) {
-    showMessage('authMessage', 'Ошибка: ' + error.message);
+  } catch(error) {
+    showMessage('authMessage','Ошибка: '+error.message);
   } finally {
-    button.disabled = false;
+    button.disabled=false;
   }
 });
 
-$('logoutButton').addEventListener('click', async () => {
+$('logoutButton').addEventListener('click',async()=>{
   await db.auth.signOut();
-
-  currentUser = null;
-
+  currentUser=null;
   $('cabinetPanel').classList.add('account-hidden');
   $('authPanel').classList.remove('account-hidden');
-
-  $('password').value = '';
-  $('authMessage').style.display = 'none';
+  $('password').value='';
+  $('authMessage').style.display='none';
 });
 
-$('refreshButton').addEventListener('click', loadTickets);
+$('refreshButton').addEventListener('click',loadTickets);
 
 async function init() {
   if (!db) {
-    showMessage(
-      'authMessage',
-      'Не удалось подключиться к Supabase. Проверь настройки config.js.'
-    );
+    showMessage('authMessage','Не удалось подключиться к Supabase. Проверь настройки config.js.');
     return;
   }
-
-  const { data, error } = await db.auth.getSession();
-
+  const {data,error}=await db.auth.getSession();
   if (error) {
-    showMessage('authMessage', error.message);
+    showMessage('authMessage',error.message);
     return;
   }
-
-  if (data.session) {
-    await showCabinet(data.session.user);
-  }
+  if (data.session) await showCabinet(data.session.user);
 }
 
 init();
