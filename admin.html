@@ -1,36 +1,385 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Кабинет команды — Голос студента</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head>
-<body class="admin-body"><main class="admin-shell">
-<section class="panel login" id="loginPanel"><div class="brand"><div class="logo">Г</div><span>Голос студента</span></div><h1>Кабинет команды</h1><p class="muted">Войди с помощью своего командного аккаунта.</p><form id="loginForm"><div class="field"><label for="email">Электронная почта</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn dark" style="width:100%">Войти</button><div class="notice" id="loginNotice"></div></form></section>
-<section id="dashboard" class="hidden"><div class="admin-head"><div><span class="eyebrow">Закрытая зона</span><h1>Кабинет команды</h1><div class="muted" id="userLabel"></div></div><button class="btn light" id="logoutBtn">Выйти</button></div>
-<div class="admin-grid"><aside class="panel sidebar"><h3>Голос студента</h3><p>Здесь собраны обращения студентов. Открывай карточку, обновляй статус и публикуй ответ.</p><div class="hint">Доступ только для аккаунтов из team_members.</div></aside>
-<div class="content"><div class="toolbar"><select id="statusFilter"><option value="">Все статусы</option><option>Новое</option><option>В работе</option><option>Решено</option><option>Отклонено</option></select><button class="btn light" id="refreshBtn">Обновить</button></div><div id="ticketList" class="ticket-list"><div class="empty">Загрузка обращений...</div></div><div id="ticketDetail" class="detail hidden"></div></div></div></section>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кабинет команды — Голос студента</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body class="admin-body">
+<main class="admin-shell">
+
+<section class="panel login" id="loginPanel">
+  <div class="brand">
+    <div class="logo">Г</div>
+    <span>Голос студента</span>
+  </div>
+
+  <h1>Кабинет команды</h1>
+  <p class="muted">Войди с помощью своего командного аккаунта.</p>
+
+  <form id="loginForm">
+    <div class="field">
+      <label for="email">Электронная почта</label>
+      <input id="email" type="email" autocomplete="username" required>
+    </div>
+
+    <div class="field">
+      <label for="password">Пароль</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+    </div>
+
+    <button class="btn dark" style="width:100%">Войти</button>
+    <div class="notice" id="loginNotice"></div>
+  </form>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="admin-head">
+    <div>
+      <span class="eyebrow">Закрытая зона</span>
+      <h1>Кабинет команды</h1>
+      <div class="muted" id="userLabel"></div>
+    </div>
+
+    <button class="btn light" id="logoutBtn">Выйти</button>
+  </div>
+
+  <div class="admin-grid">
+    <aside class="panel sidebar">
+      <h3>Голос студента</h3>
+      <p>
+        Здесь собраны обращения студентов. Открывай карточку,
+        обновляй статус и публикуй ответ.
+      </p>
+      <div class="hint">Доступ только для аккаунтов из team_members.</div>
+    </aside>
+
+    <div class="content">
+      <div class="toolbar">
+        <select id="statusFilter">
+          <option value="">Все статусы</option>
+          <option>Новое</option>
+          <option>В работе</option>
+          <option>Решено</option>
+          <option>Отклонено</option>
+        </select>
+
+        <button class="btn light" id="refreshBtn">Обновить</button>
+      </div>
+
+      <div id="ticketList" class="ticket-list">
+        <div class="empty">Загрузка обращений...</div>
+      </div>
+
+      <div id="ticketDetail" class="detail hidden"></div>
+    </div>
+  </div>
+</section>
+
 </main>
+
 <script>
-const ready=window.supabase&&window.SUPABASE_URL&&window.SUPABASE_ANON_KEY&&!window.SUPABASE_ANON_KEY.startsWith('ВСТАВЬТЕ');
-const db=ready?window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY):null;
-const $=id=>document.getElementById(id);let current=null;let tickets=[];
-function note(id,msg,err=false){const e=$(id);e.textContent=msg;e.className='notice'+(err?' error':'');e.style.display='block'}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function checkSession(){if(!db){note('loginNotice','Добавьте публичный ключ Supabase в config.js.',true);return}
- const {data:{session}}=await db.auth.getSession();if(session)await enter(session)}
-async function enter(session){
- const {data:member,error}=await db.from('team_members').select('role').eq('user_id',session.user.id).maybeSingle();
- if(error||!member){await db.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');note('loginNotice','У этого аккаунта нет доступа к кабинету команды.',true);return}
- current=session;$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('userLabel').textContent=session.user.email+' · '+member.role;await loadTickets()
+const ready =
+  window.supabase &&
+  window.SUPABASE_URL &&
+  window.SUPABASE_ANON_KEY &&
+  !window.SUPABASE_ANON_KEY.startsWith('ВСТАВЬТЕ');
+
+const db = ready
+  ? window.supabase.createClient(
+      window.SUPABASE_URL,
+      window.SUPABASE_ANON_KEY
+    )
+  : null;
+
+const $ = id => document.getElementById(id);
+
+let current = null;
+let tickets = [];
+
+function note(id, msg, err = false) {
+  const e = $(id);
+  e.textContent = msg;
+  e.className = 'notice' + (err ? ' error' : '');
+  e.style.display = 'block';
 }
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!db){note('loginNotice','Добавьте публичный ключ Supabase в config.js.',true);return}
- const {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){note('loginNotice','Не удалось войти: '+error.message,true);return}await enter(data.session)});
-$('logoutBtn').onclick=async()=>{await db.auth.signOut();current=null;$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden')};
-async function loadTickets(){ $('ticketList').innerHTML='<div class="empty">Загрузка...</div>';const {data,error}=await db.from('tickets').select('id,code,kind,category,title,description,is_anonymous,contact,status,public_reply,created_at,updated_at').order('created_at',{ascending:false});
- if(error){$('ticketList').innerHTML='<div class="empty">Не удалось загрузить обращения: '+esc(error.message)+'</div>';return}
- tickets=data||[];renderList()}
-function renderList(){const f=$('statusFilter').value;const arr=tickets.filter(t=>!f||t.status===f);if(!arr.length){$('ticketList').innerHTML='<div class="empty">Обращений пока нет.</div>';return}
- $('ticketList').innerHTML=arr.map(t=>`<article class="ticket" data-id="${esc(t.id)}"><div class="ticket-top"><div><span class="pill">${esc(t.kind)}</span><h3>${esc(t.title)}</h3><p>${esc(t.code)} · ${new Date(t.created_at).toLocaleString('ru-RU')}</p></div><span class="pill">${esc(t.status)}</span></div><p>${esc(t.description.slice(0,180))}${t.description.length>180?'…':''}</p></article>`).join('');
- document.querySelectorAll('.ticket').forEach(el=>el.addEventListener('click',()=>openDetail(el.dataset.id)))}
-function openDetail(id){const t=tickets.find(x=>String(x.id)===String(id));if(!t)return;const d=$('ticketDetail');d.classList.remove('hidden');d.innerHTML=`<h2>${esc(t.title)}</h2><div class="detail-grid"><div class="detail-box"><small>Код</small>${esc(t.code)}</div><div class="detail-box"><small>Тип / категория</small>${esc(t.kind)}${t.category?' · '+esc(t.category):''}</div><div class="detail-box"><small>Автор</small>${t.is_anonymous?'Анонимно':'Не анонимно'}</div><div class="detail-box"><small>Контакт</small>${esc(t.contact||'Не указан')}</div><div class="detail-box"><small>Дата</small>${new Date(t.created_at).toLocaleString('ru-RU')}</div><div class="detail-box"><small>Текущий статус</small>${esc(t.status)}</div></div><p style="white-space:pre-wrap">${esc(t.description)}</p><div class="detail-actions"><div class="field"><label for="newStatus">Статус</label><select id="newStatus">${['Новое','В работе','Решено','Отклонено'].map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="field"><label for="reply">Публичный ответ студенту</label><textarea id="reply" placeholder="Напиши ответ, который увидит студент...">${esc(t.public_reply||'')}</textarea></div></div><button class="btn" id="saveTicket" style="margin-top:14px">Сохранить изменения</button><div class="notice" id="saveNotice"></div>`;
- $('saveTicket').onclick=()=>saveTicket(t.id)}
-async function saveTicket(id){const b=$('saveTicket');b.disabled=true;const {error}=await db.from('tickets').update({status:$('newStatus').value,public_reply:$('reply').value.trim()||null,updated_at:new Date().toISOString()}).eq('id',id);
- if(error){note('saveNotice','Не удалось сохранить: '+error.message,true)}else{note('saveNotice','Изменения сохранены.');await loadTickets();openDetail(id)}b.disabled=false}
-$('statusFilter').onchange=renderList;$('refreshBtn').onclick=loadTickets;checkSession();
-</script></body></html>
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+async function checkSession() {
+  if (!db) {
+    note(
+      'loginNotice',
+      'Добавьте публичный ключ Supabase в config.js.',
+      true
+    );
+    return;
+  }
+
+  const { data: { session } } = await db.auth.getSession();
+
+  if (session) {
+    await enter(session);
+  }
+}
+
+async function enter(session) {
+  const { data: member, error } = await db
+    .from('team_members')
+    .select('role')
+    .eq('user_id', session.user.id)
+    .maybeSingle();
+
+  if (error || !member) {
+    await db.auth.signOut();
+
+    $('dashboard').classList.add('hidden');
+    $('loginPanel').classList.remove('hidden');
+
+    note(
+      'loginNotice',
+      'У этого аккаунта нет доступа к кабинету команды.',
+      true
+    );
+
+    return;
+  }
+
+  current = session;
+
+  $('loginPanel').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+
+  $('userLabel').textContent =
+    session.user.email + ' · ' + member.role;
+
+  await loadTickets();
+}
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  if (!db) {
+    note(
+      'loginNotice',
+      'Добавьте публичный ключ Supabase в config.js.',
+      true
+    );
+    return;
+  }
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email: $('email').value,
+    password: $('password').value
+  });
+
+  if (error) {
+    note('loginNotice', 'Не удалось войти: ' + error.message, true);
+    return;
+  }
+
+  await enter(data.session);
+});
+
+$('logoutBtn').onclick = async () => {
+  await db.auth.signOut();
+
+  current = null;
+
+  $('dashboard').classList.add('hidden');
+  $('loginPanel').classList.remove('hidden');
+};
+
+async function loadTickets() {
+  $('ticketList').innerHTML =
+    '<div class="empty">Загрузка...</div>';
+
+  const { data, error } = await db
+    .from('tickets')
+    .select(
+      'id,code,kind,category,title,description,is_anonymous,contact,status,public_reply,created_at,updated_at'
+    )
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    $('ticketList').innerHTML =
+      '<div class="empty">Не удалось загрузить обращения: ' +
+      esc(error.message) +
+      '</div>';
+    return;
+  }
+
+  tickets = data || [];
+  renderList();
+}
+
+function renderList() {
+  const f = $('statusFilter').value;
+
+  const arr = tickets.filter(t => !f || t.status === f);
+
+  if (!arr.length) {
+    $('ticketList').innerHTML =
+      '<div class="empty">Обращений пока нет.</div>';
+    return;
+  }
+
+  $('ticketList').innerHTML = arr.map(t => `
+    <article class="ticket" data-id="${esc(t.id)}">
+      <div class="ticket-top">
+        <div>
+          <span class="pill">${esc(t.kind)}</span>
+          <h3>${esc(t.title)}</h3>
+          <p>
+            ${esc(t.code)} ·
+            ${new Date(t.created_at).toLocaleString('ru-RU')}
+          </p>
+        </div>
+
+        <span class="pill">${esc(t.status)}</span>
+      </div>
+
+      <p>
+        ${esc(t.description.slice(0, 180))}
+        ${t.description.length > 180 ? '…' : ''}
+      </p>
+    </article>
+  `).join('');
+
+  document.querySelectorAll('.ticket').forEach(el => {
+    el.addEventListener('click', () => {
+      openDetail(el.dataset.id);
+    });
+  });
+}
+
+function openDetail(id) {
+  const t = tickets.find(x => String(x.id) === String(id));
+
+  if (!t) return;
+
+  const d = $('ticketDetail');
+
+  d.classList.remove('hidden');
+
+  d.innerHTML = `
+    <h2>${esc(t.title)}</h2>
+
+    <div class="detail-grid">
+      <div class="detail-box">
+        <small>Код</small>
+        ${esc(t.code)}
+      </div>
+
+      <div class="detail-box">
+        <small>Тип / категория</small>
+        ${esc(t.kind)}
+        ${t.category ? ' · ' + esc(t.category) : ''}
+      </div>
+
+      <div class="detail-box">
+        <small>Автор</small>
+        ${t.is_anonymous ? 'Анонимно' : 'Не анонимно'}
+      </div>
+
+      <div class="detail-box">
+        <small>Контакт</small>
+        ${esc(t.contact || 'Не указан')}
+      </div>
+
+      <div class="detail-box">
+        <small>Дата</small>
+        ${new Date(t.created_at).toLocaleString('ru-RU')}
+      </div>
+
+      <div class="detail-box">
+        <small>Текущий статус</small>
+        ${esc(t.status)}
+      </div>
+    </div>
+
+    <p style="white-space:pre-wrap">${esc(t.description)}</p>
+
+    <div class="detail-actions">
+      <div class="field">
+        <label for="newStatus">Статус</label>
+
+        <select id="newStatus">
+          ${['Новое', 'В работе', 'Решено', 'Отклонено']
+            .map(s => `
+              <option ${t.status === s ? 'selected' : ''}>
+                ${s}
+              </option>
+            `).join('')}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="reply">Публичный ответ студенту</label>
+
+        <textarea
+          id="reply"
+          placeholder="Напиши ответ, который увидит студент..."
+        >${esc(t.public_reply || '')}</textarea>
+      </div>
+    </div>
+
+    <button class="btn" id="saveTicket" style="margin-top:14px">
+      Сохранить изменения
+    </button>
+
+    <div class="notice" id="saveNotice"></div>
+  `;
+
+  $('saveTicket').onclick = () => saveTicket(t.id);
+}
+
+async function saveTicket(id) {
+  const b = $('saveTicket');
+
+  b.disabled = true;
+
+  const { error } = await db
+    .from('tickets')
+    .update({
+      status: $('newStatus').value,
+      public_reply: $('reply').value.trim() || null,
+      updated_at: new Date().toISOString()
+    })
+    .eq('id', id);
+
+  if (error) {
+    note(
+      'saveNotice',
+      'Не удалось сохранить: ' + error.message,
+      true
+    );
+  } else {
+    note('saveNotice', 'Изменения сохранены.');
+
+    await loadTickets();
+    openDetail(id);
+  }
+
+  b.disabled = false;
+}
+
+$('statusFilter').onchange = renderList;
+$('refreshBtn').onclick = loadTickets;
+
+checkSession();
+</script>
+
+</body>
+</html>
