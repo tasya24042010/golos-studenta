@@ -124,6 +124,37 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+  /* Заметные рамки обращений */
+.ticket {
+  border: 2px solid #35b8a8 !important;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  background: rgba(53, 184, 168, 0.07);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.ticket:hover {
+  border-color: #65e2d0 !important;
+  background: rgba(53, 184, 168, 0.13);
+  transform: translateY(-2px);
+}
+
+.ticket .open-ticket {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-top: 16px;
+  border: 2px solid #35b8a8;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ticket .open-ticket:hover {
+  filter: brightness(1.15);
+}
 </style>
 </head>
 
