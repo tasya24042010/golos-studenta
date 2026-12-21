@@ -22,6 +22,7 @@
       <a href="#about">О сервисе</a>
       <a href="#send">Обращение</a>
       <a href="#status">Проверить статус</a>
+      <a href="account.html">Личный кабинет</a>
     </nav>
     <a class="nav-cta" href="#send">Написать нам</a>
   </div>
@@ -136,8 +137,7 @@
     <div class="section-head">
       <span class="eyebrow">ВСЁ ПРОСТО</span>
       <h2>Как это работает</h2>
-      <p class="sub">Всего три шага, чтобы поделиться своим мнением.
-      </p>
+      <p class="sub">Всего три шага, чтобы поделиться своим мнением.</p>
     </div>
 
     <div class="process-grid">
@@ -206,31 +206,17 @@
 
         <div class="field">
           <label for="category">Категория</label>
-          <input
-            id="category"
-            maxlength="100"
-            placeholder="Например, расписание, питание"
-          >
+          <input id="category" maxlength="100" placeholder="Например, расписание, питание">
         </div>
 
         <div class="field full">
           <label for="title">Краткая тема *</label>
-          <input
-            id="title"
-            required
-            maxlength="160"
-            placeholder="О чём твоё обращение?"
-          >
+          <input id="title" required maxlength="160" placeholder="О чём твоё обращение?">
         </div>
 
         <div class="field full">
           <label for="description">Подробности *</label>
-          <textarea
-            id="description"
-            required
-            maxlength="10000"
-            placeholder="Опиши ситуацию или свою идею..."
-          ></textarea>
+          <textarea id="description" required maxlength="10000" placeholder="Опиши ситуацию или свою идею..."></textarea>
           <span class="hint">Постарайся описать ситуацию подробно и понятно.</span>
         </div>
 
@@ -247,11 +233,7 @@
 
         <div class="field full" id="contactField">
           <label for="contact">Контакт для ответа (необязательно)</label>
-          <input
-            id="contact"
-            maxlength="200"
-            placeholder="Почта, Telegram или другой способ связи"
-          >
+          <input id="contact" maxlength="200" placeholder="Почта, Telegram или другой способ связи">
         </div>
 
         <div class="field full submit-field">
@@ -270,7 +252,8 @@
 </section>
 
 <section class="section status-section" id="status">
-  <div class="wrap status-wrap"><div class="status-intro">
+  <div class="wrap status-wrap">
+    <div class="status-intro">
       <span class="eyebrow">ОБРАТНАЯ СВЯЗЬ</span>
       <h2>Проверить статус обращения</h2>
       <p class="sub">
@@ -282,14 +265,8 @@
     <div class="status-panel">
       <label for="lookupCode">Код обращения</label>
       <div class="lookup">
-        <input
-          id="lookupCode"
-          placeholder="Например, GS-ABC12345"
-          maxlength="30"
-        >
-        <button class="btn dark" id="lookupBtn" type="button">
-          Проверить
-        </button>
+        <input id="lookupCode" placeholder="Например, GS-ABC12345" maxlength="30">
+        <button class="btn dark" id="lookupBtn" type="button">Проверить</button>
       </div>
       <div class="notice" id="lookupNotice"></div>
       <p class="hint">Сохрани код — он понадобится для повторной проверки.</p>
@@ -302,43 +279,28 @@
     <div class="section-head">
       <span class="eyebrow">ПОЛЕЗНАЯ ИНФОРМАЦИЯ</span>
       <h2>Частые вопросы</h2>
-      <p class="sub">
-        Ответы на вопросы о работе сервиса.
-      </p>
+      <p class="sub">Ответы на вопросы о работе сервиса.</p>
     </div>
 
     <div class="faq-list">
       <details class="faq-item">
         <summary>Можно ли отправить обращение анонимно?</summary>
-        <p>
-          Да. Отметь пункт «Отправить анонимно».
-          Контактные данные в таком случае не передаются
-          вместе с обращением.
-        </p>
+        <p>Да. Отметь пункт «Отправить анонимно». Контактные данные в таком случае не передаются вместе с обращением.</p>
       </details>
 
       <details class="faq-item">
         <summary>Зачем нужен код обращения?</summary>
-        <p>
-          Код позволяет найти твоё обращение и проверить его статус.
-          Обязательно сохрани его после отправки.
-        </p>
+        <p>Код позволяет найти твоё обращение и проверить его статус. Обязательно сохрани его после отправки.</p>
       </details>
 
       <details class="faq-item">
         <summary>Где посмотреть ответ команды?</summary>
-        <p>
-          Введи свой код в разделе «Проверить статус».
-          Если команда опубликует ответ, он появится там.
-        </p>
+        <p>Введи свой код в разделе «Проверить статус». Если команда опубликует ответ, он появится там.</p>
       </details>
 
       <details class="faq-item">
         <summary>Что написать в обращении?</summary>
-        <p>
-          Опиши ситуацию спокойно и конкретно:
-          что произошло и что, по твоему мнению, можно улучшить.
-        </p>
+        <p>Опиши ситуацию спокойно и конкретно: что произошло и что, по твоему мнению, можно улучшить.</p>
       </details>
     </div>
   </div>
@@ -417,6 +379,16 @@ $('ticketForm').addEventListener('submit', async e => {
     const code = makeCode();
     const anonymous = $('anonymous').checked;
 
+    // Если студент вошёл в аккаунт, связываем обращение с ним.
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const currentUser = sessionData.session
+      ? sessionData.session.user
+      : null;
+
     const row = {
       code,
       kind: $('kind').value,
@@ -425,7 +397,9 @@ $('ticketForm').addEventListener('submit', async e => {
       description: $('description').value.trim(),
       is_anonymous: anonymous,
       contact: anonymous
-        ? null: ($('contact').value.trim() || null)
+        ? null
+        : ($('contact').value.trim() || null),
+      user_id: currentUser ? currentUser.id : null
     };
 
     const { error } = await db.from('tickets').insert(row);
