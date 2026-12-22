@@ -9,6 +9,51 @@
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #about {
+      scroll-margin-top: 100px;
+    }
+
+    .about-description {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      color: inherit;
+      opacity: 0.85;
+      line-height: 1.8;
+    }
+
+    .about-highlight {
+      text-align: center;
+      margin: 35px auto;
+      max-width: 760px;
+    }
+
+    .about-highlight h3 {
+      font-size: clamp(24px, 4vw, 36px);
+      margin-bottom: 12px;
+    }
+
+    .about-highlight p {
+      line-height: 1.8;
+    }
+
+    .about-features {
+      margin-top: 35px;
+    }
+
+    .about-note {
+      margin: 35px auto 0;
+      max-width: 760px;
+      text-align: center;
+      line-height: 1.8;
+    }
+  </style>
 </head>
 <body>
 
@@ -35,7 +80,7 @@
 
 <main>
 
-<section class="hero" id="about">
+<section class="hero">
   <div class="hero-decoration hero-decoration-one"></div>
   <div class="hero-decoration hero-decoration-two"></div>
 
@@ -93,6 +138,68 @@
   </div>
 
   <div class="hero-bottom-line"></div>
+</section>
+
+<!-- НОВЫЙ РАЗДЕЛ «О СЕРВИСЕ» -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">О НАШЕМ ПРОЕКТЕ</span>
+      <h2>О сервисе «Голос студента»</h2>
+      <p class="sub">
+        Твоё мнение может менять окружающую среду.
+        Мы создали пространство, в котором каждый студент
+        может быть услышан.
+      </p>
+    </div>
+
+    <div class="about-highlight">
+      <h3>Твой голос имеет значение.</h3>
+      <p class="about-description">«Голос студента» — это платформа обратной связи,
+        которая помогает студентам делиться своими мыслями,
+        сообщать о трудностях, задавать вопросы и предлагать
+        идеи для улучшения студенческой жизни.
+      </p>
+    </div>
+
+    <div class="types about-features">
+      <article class="type-card">
+        <div class="type-icon">01</div>
+        <h3>Поделись мнением</h3>
+        <p>
+          Расскажи о проблеме, предложи идею, задай вопрос
+          или оставь благодарность.
+        </p>
+        <span class="card-line"></span>
+      </article>
+
+      <article class="type-card">
+        <div class="type-icon">02</div>
+        <h3>Выбери анонимность</h3>
+        <p>
+          Ты можешь отправить обращение анонимно,
+          если не хочешь указывать свои контактные данные.
+        </p>
+        <span class="card-line"></span>
+      </article>
+
+      <article class="type-card">
+        <div class="type-icon">03</div>
+        <h3>Следи за обращением</h3>
+        <p>
+          Сохрани уникальный код, проверяй статус
+          и читай опубликованный ответ команды.
+        </p>
+        <span class="card-line"></span>
+      </article>
+    </div>
+
+    <p class="about-note">
+      Мы верим, что открытый диалог помогает находить решения.
+      Каждое обращение — это возможность сделать студенческую
+      жизнь комфортнее и лучше.
+    </p>
+  </div>
 </section>
 
 <section class="section types-section">
@@ -177,8 +284,7 @@
 <section class="section form-section" id="send">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">МЫ НА СВЯЗИ</span>
-      <h2>Отправить обращение</h2>
+      <span class="eyebrow">МЫ НА СВЯЗИ</span><h2>Отправить обращение</h2>
       <p class="sub">Заполни форму. Ты можешь отправить обращение анонимно.</p>
     </div>
 
@@ -287,8 +393,7 @@
 
 <section class="section faq-section">
   <div class="wrap faq-layout">
-    <div class="section-head">
-      <span class="eyebrow">ПОЛЕЗНАЯ ИНФОРМАЦИЯ</span>
+    <div class="section-head"><span class="eyebrow">ПОЛЕЗНАЯ ИНФОРМАЦИЯ</span>
       <h2>Частые вопросы</h2>
       <p class="sub">Ответы на вопросы о работе сервиса.</p>
     </div>
@@ -417,7 +522,6 @@ $('ticketForm').addEventListener('submit', async event => {
       ? sessionData.session.user
       : null;
 
-    // Проверяем фотографию до загрузки.
     if (photo) {
       if (!currentUser) {
         throw new Error(
@@ -444,9 +548,7 @@ $('ticketForm').addEventListener('submit', async event => {
       }
     }
 
-    // Загружаем фотографию в приватное хранилище.
-    if (photo) {
-      const extension = photo.type === 'image/jpeg'
+    if (photo) {const extension = photo.type === 'image/jpeg'
         ? 'jpg'
         : photo.type.split('/')[1];
 
@@ -497,8 +599,6 @@ $('ticketForm').addEventListener('submit', async event => {
     $('contactField').classList.add('hidden');
 
   } catch (error) {
-    // Если фотография загрузилась, но обращение не сохранилось,
-    // удаляем оставшийся файл.
     if (uploadedPhotoPath && db) {
       await db.storage
         .from('ticket-photos')
